@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mother's Light Home Workout (Age 30) — Yoga, Light HIIT & Toning</title>
+  <title>Mother's 30-Day Light Workout (Age 30) — Dumbbells, Light Barbell Squat, HIIT & Yoga</title>
   <style>
     :root {
       --bg: #faf8f5;
@@ -44,7 +44,7 @@
     }
 
     .topbar-inner {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0.85rem 1.25rem;
       display: flex;
@@ -104,7 +104,7 @@
 
     /* Container */
     .container {
-      max-width: 1080px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 1.5rem 1.25rem;
     }
@@ -118,19 +118,19 @@
       box-shadow: var(--shadow);
       margin-bottom: 1.5rem;
       display: grid;
-      grid-template-columns: 1.4fr 1fr;
+      grid-template-columns: 1.35fr 1fr;
       gap: 1.5rem;
       align-items: center;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 820px) {
       .hero {
         grid-template-columns: 1fr;
       }
     }
 
     .hero h1 {
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
       line-height: 1.2;
       margin-bottom: 0.6rem;
       letter-spacing: -0.02em;
@@ -138,22 +138,22 @@
 
     .hero p {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin-bottom: 1rem;
     }
 
     .pill-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.5rem;
+      gap: 0.45rem;
     }
 
     .pill {
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 0.35rem 0.75rem;
+      padding: 0.32rem 0.72rem;
       border-radius: 999px;
     }
 
@@ -163,32 +163,35 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
 
     .progress-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.35rem;
     }
 
     .progress-title {
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .progress-pct {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: 800;
       color: var(--accent);
     }
 
     .progress-bar-bg {
-      height: 10px;
+      height: 9px;
       background: var(--border);
       border-radius: 999px;
       overflow: hidden;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.4rem;
     }
 
     .progress-bar-fill {
@@ -203,7 +206,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--muted);
     }
 
@@ -213,8 +216,153 @@
       color: var(--accent);
       font-weight: 600;
       cursor: pointer;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-decoration: underline;
+    }
+
+    /* 30-Day Navigator Card */
+    .calendar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+
+    .week-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    @media (max-width: 720px) {
+      .week-tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .week-btn {
+      text-align: left;
+      padding: 0.75rem 0.9rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .week-btn strong {
+      display: block;
+      font-size: 0.88rem;
+    }
+
+    .week-btn span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .week-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .week-btn.active strong {
+      color: var(--accent);
+    }
+
+    .week-summary {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.88rem;
+    }
+
+    .week-summary strong {
+      color: var(--accent);
+    }
+
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 0.55rem;
+    }
+
+    .day-pill {
+      padding: 0.6rem 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+      position: relative;
+    }
+
+    .day-pill:hover {
+      border-color: var(--accent);
+    }
+
+    .day-pill.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .day-pill.completed:not(.active) {
+      border-color: var(--success);
+      background: var(--accent-soft);
+    }
+
+    .day-pill-num {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    .day-pill-focus {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 0.15rem;
+    }
+
+    /* Quick Section Jump */
+    .quick-nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 0.48rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     /* Timer Section */
@@ -224,7 +372,8 @@
       border-radius: 20px;
       padding: 1.5rem;
       box-shadow: var(--shadow);
-      margin-bottom: 1.75rem;
+      margin-bottom: 1.5rem;
+      scroll-margin-top: 80px;
     }
 
     .section-header {
@@ -237,13 +386,13 @@
     }
 
     .section-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .section-sub {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
@@ -270,7 +419,7 @@
 
     .timer-phase {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -282,7 +431,7 @@
     }
 
     .timer-digits {
-      font-size: 3rem;
+      font-size: 2.9rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.02em;
@@ -291,7 +440,7 @@
     }
 
     .timer-round {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
       margin-bottom: 0.9rem;
     }
@@ -304,13 +453,13 @@
     }
 
     .btn {
-      padding: 0.6rem 1.15rem;
+      padding: 0.58rem 1.1rem;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       transition: transform 0.1s ease, opacity 0.2s ease, border-color 0.2s ease;
     }
@@ -337,7 +486,7 @@
 
     .preset-btn {
       text-align: left;
-      padding: 0.85rem;
+      padding: 0.82rem;
       border-radius: 12px;
       border: 1px solid var(--border);
       background: var(--surface-alt);
@@ -353,42 +502,16 @@
 
     .preset-btn strong {
       display: block;
-      font-size: 0.9rem;
-      margin-bottom: 0.15rem;
+      font-size: 0.88rem;
+      margin-bottom: 0.12rem;
     }
 
     .preset-btn span {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
     }
 
-    /* Module Tabs */
-    .quick-nav {
-      display: flex;
-      gap: 0.5rem;
-      overflow-x: auto;
-      padding-bottom: 0.4rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .quick-nav a {
-      white-space: nowrap;
-      text-decoration: none;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 0.5rem 0.95rem;
-      border-radius: 999px;
-    }
-
-    .quick-nav a:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    /* Workout Section Cards */
+    /* Workout Sections */
     .workout-section {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -400,67 +523,42 @@
     }
 
     .tag-badge {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 0.3rem 0.7rem;
+      padding: 0.3rem 0.72rem;
       border-radius: 999px;
       background: var(--accent-soft);
       color: var(--accent);
-    }
-
-    /* Day Selector */
-    .day-tabs {
-      display: flex;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      margin-bottom: 1rem;
-    }
-
-    .day-btn {
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--muted);
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-
-    .day-btn.active {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: var(--accent);
     }
 
     .day-banner {
       background: var(--surface-alt);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 0.85rem 1rem;
+      padding: 0.8rem 1rem;
       margin-bottom: 1rem;
     }
 
     .day-banner h3 {
-      font-size: 1.05rem;
-      margin-bottom: 0.2rem;
+      font-size: 1rem;
+      margin-bottom: 0.15rem;
     }
 
     .day-banner p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* Exercise List */
+    /* Exercise Cards */
     .exercise-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 0.85rem;
     }
 
     .exercise-item {
       display: flex;
-      gap: 0.85rem;
+      gap: 0.8rem;
       align-items: flex-start;
       background: var(--surface-alt);
       border: 1px solid var(--border);
@@ -471,13 +569,13 @@
 
     .exercise-item.done {
       border-color: var(--success);
-      opacity: 0.72;
+      opacity: 0.74;
     }
 
     .exercise-item input[type="checkbox"] {
       width: 20px;
       height: 20px;
-      margin-top: 2px;
+      margin-top: 3px;
       accent-color: var(--accent);
       cursor: pointer;
       flex-shrink: 0;
@@ -485,32 +583,73 @@
 
     .ex-content {
       flex: 1;
+      min-width: 0;
     }
 
     .ex-name {
       font-weight: 700;
-      font-size: 0.96rem;
-      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+      cursor: pointer;
+      display: block;
     }
 
     .exercise-item.done .ex-name {
       text-decoration: line-through;
     }
 
+    .ex-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.4rem;
+    }
+
     .ex-meta {
       display: inline-block;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: var(--accent);
       background: var(--accent-soft);
-      padding: 0.15rem 0.55rem;
+      padding: 0.16rem 0.55rem;
       border-radius: 6px;
-      margin-bottom: 0.35rem;
+    }
+
+    .ex-equip {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
     }
 
     .ex-tip {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--muted);
+      margin-bottom: 0.55rem;
+    }
+
+    .google-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      transition: all 0.18s ease;
+    }
+
+    .google-link:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
     }
 
     /* Info Box */
@@ -529,20 +668,29 @@
     }
 
     .tip-card h4 {
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-bottom: 0.3rem;
       color: var(--accent);
     }
 
     .tip-card p {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
+    }
+
+    .day-nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
     }
 
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       margin-top: 2rem;
     }
 
@@ -558,11 +706,11 @@
     <div class="topbar-inner">
       <div class="brand">
         <span>🌿 HomeFit Wellness</span>
-        <span class="brand-badge">Mother's Light Plan</span>
+        <span class="brand-badge">Mother's 30-Day Light Plan</span>
       </div>
       <nav class="nav-links">
         <a href="index.html" class="nav-link">← Home</a>
-        <a href="my-plan.html" class="nav-link">My Strength &amp; HIIT Plan</a>
+        <a href="my-plan.html" class="nav-link ">My Strength &amp; HIIT Plan</a>
         <a href="mother-plan.html" class="nav-link active">Mother's Light Plan (Age 30)</a>
       </nav>
     </div>
@@ -572,33 +720,66 @@
     <!-- Hero -->
     <section class="hero">
       <div>
-        <h1>Mother's Light Home Workout (Age 30)</h1>
-        <p>A gentle, energizing, and joint-friendly daily home routine using bodyweight or light dumbbells (1–3 kg). Includes 10-minute light full-body movement, daily one-muscle toning, zero-jump low-impact HIIT, and 10-minute daily yoga.</p>
+        <h1>Mother's 30-Day Light Workout (Age 30)</h1>
+        <p>4 gentle, distinct weekly plans across 30 days using predominantly light dumbbells (1–3 kg) and bodyweight, with a light barbell included ONLY for squats. Progresses weekly through Dumbbell RDLs, Dumbbell Good Mornings, Staggered Toning, and Light Flows—with 1-click Google Search links on every exercise and yoga asana.</p>
         <div class="pill-row">
-          <span class="pill">🌸 Gentle & Joint-Friendly</span><span class="pill">🏋️ Light Dumbbells (1–3 kg)</span><span class="pill">🔥 10-Min Light Full Body</span><span class="pill">⚡ Zero-Jump Light HIIT</span><span class="pill">🧘 10-Min Daily Yoga</span>
+          <span class="pill">📅 30-Day / 4-Week Plan</span><span class="pill">🏋️ Predominantly Dumbbells</span><span class="pill">🦵 Barbell ONLY for Squats</span><span class="pill">⚡ Zero-Jump Light HIIT</span><span class="pill">🧘 30-Day Yoga + Google Links</span>
         </div>
       </div>
       <div class="progress-card">
-        <div class="progress-header">
-          <span class="progress-title">Today's Progress</span>
-          <span class="progress-pct" id="progressPct">0%</span>
+        <div>
+          <div class="progress-header">
+            <span class="progress-title" id="dayProgressLabel">Day 1 Progress</span>
+            <span class="progress-pct" id="progressPct">0%</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="progressCount">0 / 0 completed</span>
+            <button class="btn-text" id="resetDayBtn" type="button">Reset This Day</button>
+          </div>
         </div>
-        <div class="progress-bar-bg">
-          <div class="progress-bar-fill" id="progressBar"></div>
+        <div style="border-top: 1px solid var(--border); padding-top: 0.75rem;">
+          <div class="progress-header">
+            <span class="progress-title">30-Day Challenge</span>
+            <span class="progress-pct" id="challengePct">0 / 30</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="challengeBar"></div>
+          </div>
+          <div class="progress-meta">
+            <span id="challengeSub">Days fully completed</span>
+            <button class="btn-text" id="resetAllBtn" type="button">Reset All 30 Days</button>
+          </div>
         </div>
-        <div class="progress-meta">
-          <span id="progressCount">0 / 0 exercises done</span>
-          <button class="btn-text" id="resetProgressBtn" type="button">Reset Today</button>
+      </div>
+    </section>
+
+    <!-- 30-Day / 4-Week Program Selector -->
+    <section class="calendar-card" id="calendar-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">30-Day Program Navigator (4 Distinct Weekly Plans)</h2>
+          <p class="section-sub">Each week introduces a fresh training plan for Full Body, 1-Muscle Strength, HIIT, and Yoga. Click any day (1–30) to load its routine.</p>
         </div>
+        <span class="tag-badge" id="activeDayTag">Week 1 • Day 1</span>
+      </div>
+      <div class="week-tabs" id="weekTabs"></div>
+      <div class="week-summary" id="weekSummary"></div>
+      <div class="day-grid" id="dayGrid"></div>
+      <div class="day-nav-footer">
+        <button class="btn" id="prevDayBtn" type="button">← Previous Day</button>
+        <button class="btn btn-primary" id="nextDayBtn" type="button">Next Day →</button>
       </div>
     </section>
 
     <!-- Quick Section Jump -->
     <div class="quick-nav">
-      <a href="#timer-section">⏱️ Workout Timer</a>
+      <a href="#timer-section">⏱️ Timer</a>
       <a href="#fullbody-section">🔥 10-Min Full Body</a>
-      <a href="#muscle-section">💪 Daily 1-Muscle Focus</a>
-      <a href="#hiit-section">⚡ HIIT Session</a>
+      <a href="#muscle-section">💪 Daily 1-Muscle Strength</a>
+      <a href="#hiit-section">⚡ Daily HIIT</a>
       <a href="#yoga-section">🧘 10-Min Daily Yoga</a>
       <a href="#guide-section">📋 Equipment &amp; Safety</a>
     </div>
@@ -632,9 +813,9 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">1. Daily 10-Minute Full Body Training</h2>
-          <p class="section-sub">Complete 2 gentle rounds of all 5 movements (40s comfortable pace / 20s rest = 10 minutes total).</p>
+          <p class="section-sub" id="fullbodySub"></p>
         </div>
-        <span class="tag-badge">Daily • 10 Mins</span>
+        <span class="tag-badge" id="fullbodyBadge">10 Mins</span>
       </div>
       <div class="exercise-list" id="fullbodyList"></div>
     </section>
@@ -644,23 +825,22 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">2. Daily One-Muscle Strength Focus</h2>
-          <p class="section-sub">Light, sustainable one-muscle focus each day to build tone, posture, and daily energy without soreness.</p>
+          <p class="section-sub" id="muscleSub"></p>
         </div>
-        <span class="tag-badge" id="todayBadge">Auto-Detected Day</span>
+        <span class="tag-badge" id="muscleBadge">Day 1 Focus</span>
       </div>
-      <div class="day-tabs" id="dayTabs"></div>
       <div class="day-banner" id="dayBanner"></div>
       <div class="exercise-list" id="muscleList"></div>
     </section>
 
-    <!-- 3. HIIT Training -->
+    <!-- 3. Daily HIIT Training -->
     <section class="workout-section" id="hiit-section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">3. Light Low-Impact HIIT (Zero Jumping)</h2>
-          <p class="section-sub">Knee-friendly cardio intervals (30s brisk pace / 30s easy recovery × 2 rounds = 10 mins). Great 3–5 days/week.</p>
+          <h2 class="section-title">3. Daily Light Low-Impact HIIT (Zero Jumping)</h2>
+          <p class="section-sub" id="hiitSub"></p>
         </div>
-        <span class="tag-badge">10 Mins • Low Impact</span>
+        <span class="tag-badge" id="hiitBadge">10 Mins • Low Impact</span>
       </div>
       <div class="exercise-list" id="hiitList"></div>
     </section>
@@ -670,9 +850,9 @@
       <div class="section-header">
         <div>
           <h2 class="section-title">4. Daily 10-Minute Yoga Asanas</h2>
-          <p class="section-sub">Daily 10-minute yoga asanas tailored for back care, hip mobility, posture, and stress relief.</p>
+          <p class="section-sub" id="yogaSub"></p>
         </div>
-        <span class="tag-badge">Daily • 10 Mins</span>
+        <span class="tag-badge" id="yogaBadge">Daily • 10 Mins</span>
       </div>
       <div class="exercise-list" id="yogaList"></div>
     </section>
@@ -681,122 +861,303 @@
     <section class="workout-section" id="guide-section">
       <div class="section-header">
         <div>
-          <h2 class="section-title">Equipment, Pacing &amp; Safety Guide</h2>
-          <p class="section-sub">Practical guidelines for safe and consistent home training.</p>
+          <h2 class="section-title">Equipment, Weekly Progression &amp; Safety Guide</h2>
+          <p class="section-sub">How to progress safely across all 4 weeks (30 days).</p>
         </div>
       </div>
       <div class="tips-grid">
-        <div class="tip-card"><h4>Light Weights or Bodyweight</h4><p>Start with 1–2 kg dumbbells (or two 1-litre water bottles) and increase to 3 kg only when movements feel effortless. Bodyweight alone is completely effective.</p></div><div class="tip-card"><h4>Flexible Daily Schedule (20–35 Mins)</h4><p>Busy day? Do just the 10-Min Full Body + 10-Min Yoga (20 mins total). On higher-energy days, add Today's 1-Muscle Toning and Light HIIT.</p></div><div class="tip-card"><h4>Listen to Your Body</h4><p>All exercises should feel gently challenging, never sharp or painful. Use a sturdy chair or wall for balance whenever needed.</p></div><div class="tip-card"><h4>Breathing & Hydration</h4><p>Exhale during the effort phase of every exercise (standing up or lifting weights), keep a water bottle handy, and finish with calm breathing.</p></div>
+        <div class="tip-card"><h4>Dumbbells First • Barbell ONLY for Squats</h4><p>Almost every strength exercise uses light 1–3 kg dumbbells (or water bottles) for joint comfort. A light or empty barbell is included exclusively on Squat days (Box, Parallel, Sumo, and Tempo Squats).</p></div><div class="tip-card"><h4>4-Week Gentle Progression</h4><p>Week 1: Foundation & Dumbbell RDL → Week 2: Dumbbell Good Mornings & Posture → Week 3: Unilateral Balance & Staggered RDL → Week 4: Smooth Dumbbell Flows & Days 29–30 Celebration.</p></div><div class="tip-card"><h4>1-Click Google Form Links</h4><p>Every exercise and yoga asana includes a direct Google Search button so you can quickly preview posture and breathing cues anytime.</p></div><div class="tip-card"><h4>Flexible Daily Energy</h4><p>On busy days, completing just the 10-Min Full Body + 10-Min Yoga (20 mins) is a great win. Always keep movements smooth, pain-free, and supported by a wall or chair if needed.</p></div>
       </div>
     </section>
 
     <footer>
-      <p>Home Workout Hub • Hosted on GitHub Pages • Switch to <a href="my-plan.html">My Strength & HIIT Plan</a></p>
+      <p>30-Day Home Workout Hub • Hosted on GitHub Pages • <a href="index.html">Home</a> • Switch to <a href="my-plan.html">My Strength & HIIT Plan</a></p>
     </footer>
   </main>
 
   <script>
-    const PAGE_KEY = "workout_progress_mother";
-    const DATA = {"presets": [{"name": "10-Min Light Full Body", "desc": "40s gentle work / 20s rest \u2022 10 rounds", "work": 40, "rest": 20, "rounds": 10}, {"name": "Light HIIT (10 Min)", "desc": "30s brisk / 30s recovery \u2022 10 rounds", "work": 30, "rest": 30, "rounds": 10}, {"name": "10-Min Daily Yoga", "desc": "1 min per asana \u2022 10 rounds", "work": 60, "rest": 0, "rounds": 10}, {"name": "Gentle Rest Timer", "desc": "45s recovery countdown", "work": 45, "rest": 0, "rounds": 1}], "fullbody": [{"name": "Bodyweight Chair / Half Squats", "meta": "40s gentle work / 20s rest \u00d7 2", "tip": "Sit hips back as if tapping a chair behind you; optional 1\u20132 kg dumbbells at sides."}, {"name": "Wall or Kitchen-Counter Push-Ups", "meta": "40s gentle work / 20s rest \u00d7 2", "tip": "Keep body in a straight line and lower chest gently toward the wall or counter\u2014zero wrist strain."}, {"name": "Light Dumbbell Bent-Over Rows", "meta": "40s gentle work / 20s rest \u00d7 2", "tip": "Use 1\u20133 kg dumbbells (or water bottles); pull elbows back gently to strengthen upper posture."}, {"name": "Alternating Standing Knee Raises", "meta": "40s gentle work / 20s rest \u00d7 2", "tip": "Lift one knee at a time toward waist height with tall posture; great for core and hip mobility."}, {"name": "Bird-Dog (Hands & Knees Balance)", "meta": "40s gentle work / 20s rest \u00d7 2", "tip": "Extend opposite arm and leg slowly while keeping lower back steady; wonderful for back care."}], "muscleDays": [{"day": "Monday", "focus": "Arms & Shoulders (Light Tone)", "note": "Use light dumbbells (1\u20133 kg) or 1L water bottles. Slow, smooth movements\u2014no rushing.", "exercises": [{"name": "Light Dumbbell Bicep Curls", "meta": "2\u20133 sets \u00d7 12 reps", "tip": "Keep elbows relaxed by your sides; curl smoothly up and lower slowly."}, {"name": "Seated Light Overhead Press", "meta": "2\u20133 sets \u00d7 10\u201312 reps", "tip": "Sit tall on a chair to support your lower back while pressing light weights gently overhead."}, {"name": "Lateral Arm Raises", "meta": "2 sets \u00d7 12 reps", "tip": "Lift arms out to shoulder height with soft elbows; use very light weight or bodyweight."}, {"name": "Small Forward & Backward Arm Circles", "meta": "2 sets \u00d7 30s each way", "tip": "Keeps shoulders mobile and tones upper arms without heavy load."}]}, {"day": "Tuesday", "focus": "Legs & Glutes (Joint-Friendly)", "note": "Bodyweight or light dumbbells. Hold a wall or chair anytime for extra balance.", "exercises": [{"name": "Bodyweight Squats (or Chair Squats)", "meta": "3 sets \u00d7 12 reps", "tip": "Go only as deep as comfortable for your knees; press up through your heels."}, {"name": "Glute Bridges (On Mat)", "meta": "3 sets \u00d7 12\u201315 reps", "tip": "Lie on back, feet flat, lift hips gently and squeeze glutes for 2 seconds at top."}, {"name": "Standing Calf Raises (Wall Support)", "meta": "3 sets \u00d7 15 reps", "tip": "Rise onto tiptoes smoothly and lower slowly to improve leg circulation."}, {"name": "Standing Side Leg Lifts", "meta": "2 sets \u00d7 12 / side", "tip": "Hold a wall/chair; lift outer leg gently to the side to strengthen hips and glutes."}]}, {"day": "Wednesday", "focus": "Back & Posture Care", "note": "Ideal for relieving daily shoulder stiffness and supporting a healthy spine.", "exercises": [{"name": "Light Dumbbell Rows", "meta": "3 sets \u00d7 12 reps", "tip": "Slight hip hinge, squeeze shoulder blades together gently at the top."}, {"name": "Gentle Superman Lift (Alternate Arm/Leg)", "meta": "2 sets \u00d7 10 / side", "tip": "Lie face down on mat; lift right arm & left leg just 2\u20133 inches off floor, hold 2s."}, {"name": "Wall Angels", "meta": "2 sets \u00d7 10 reps", "tip": "Stand with back against wall; slide arms up and down slowly to open tight shoulders."}, {"name": "Seated Shoulder Blade Squeezes", "meta": "3 sets \u00d7 12 reps", "tip": "Pull shoulders down and back as if holding a pencil between shoulder blades."}]}, {"day": "Thursday", "focus": "Core & Lower-Back Stability", "note": "Gentle mat work\u2014focus on steady breathing, never hold your breath.", "exercises": [{"name": "Modified Dead Bug", "meta": "3 sets \u00d7 10 slow reps", "tip": "Lie on back, knees bent 90\u00b0; tap one heel gently to floor while keeping lower back flat."}, {"name": "Incline or Knee Plank", "meta": "3 sets \u00d7 20\u201330s", "tip": "Place hands on a sturdy bed/counter or drop knees to mat; brace belly gently."}, {"name": "Pelvic Tilts (On Mat)", "meta": "2 sets \u00d7 12 reps", "tip": "Gently press lower back into the mat, hold 3 seconds, then release\u2014great for pelvic & back health."}, {"name": "Seated Gentle Torso Twists", "meta": "2 sets \u00d7 10 / side", "tip": "Sit tall with light plate or hands at chest; rotate softly from side to side."}]}, {"day": "Friday", "focus": "Chest & Upper Body", "note": "Light dumbbells (1\u20133 kg) or bodyweight. Keep movements comfortable and controlled.", "exercises": [{"name": "Wall or Knee Push-Ups", "meta": "3 sets \u00d7 10\u201312 reps", "tip": "Keep elbows at a comfortable 45\u00b0 angle and breathe out as you push away."}, {"name": "Lying Light Dumbbell Floor Press", "meta": "3 sets \u00d7 12 reps", "tip": "Lie on a mat with knees bent; press light dumbbells softly above chest."}, {"name": "Light Dumbbell Tricep Kickbacks", "meta": "2 sets \u00d7 12 reps", "tip": "Hinge slightly forward, extend elbows gently backward to tone the back of the arms."}, {"name": "Standing Doorway Chest Opener", "meta": "2 sets \u00d7 30s hold", "tip": "Rest forearms on a doorway and lean gently forward to stretch tight chest muscles."}]}, {"day": "Saturday", "focus": "Light Toning & Balance Flow", "note": "Energizing low-impact mix to build daily stamina and coordination.", "exercises": [{"name": "Step-Touch with Overhead Reach", "meta": "2 sets \u00d7 45s", "tip": "Step side to side smoothly while lifting arms overhead\u2014gentle cardio + shoulder work."}, {"name": "Single-Leg Balance Hold", "meta": "2 sets \u00d7 30s / leg", "tip": "Stand near a wall for safety; builds ankle stability and mind-body focus."}, {"name": "Shallow Step-Back Lunges", "meta": "2 sets \u00d7 10 / leg", "tip": "Take a short, comfortable step back; keep torso tall and movement smooth."}, {"name": "Standing Side Bends (Light Dumbbell)", "meta": "2 sets \u00d7 12 / side", "tip": "Reach gently down one side to lengthen waist and obliques."}]}, {"day": "Sunday", "focus": "Restorative Stretch & Pranayama", "note": "Complete active rest day to recharge energy, calm the mind, and release tension.", "exercises": [{"name": "Slow Neck & Shoulder Rolls", "meta": "2 mins", "tip": "Drop shoulders away from ears; move gently without forcing range."}, {"name": "Seated Hamstring & Calf Stretch", "meta": "2 mins (1 min/side)", "tip": "Extend one leg forward, keep back tall, hinge slightly until a mild pleasant stretch."}, {"name": "Baddha Konasana (Butterfly Stretch)", "meta": "2 mins", "tip": "Bring soles of feet together, gently flutter knees or rest calmly."}, {"name": "Anulom Vilom (Alternate Nostril Breathing)", "meta": "4 mins", "tip": "Slow, quiet inhales and exhales to lower stress and improve sleep quality."}]}], "hiit": [{"name": "Brisk Marching in Place with Arm Swings", "meta": "30s brisk / 30s easy walk \u00d7 2", "tip": "Lift knees comfortably and swing arms briskly to raise heart rate safely\u2014zero jumping."}, {"name": "Low-Impact Step-Out Jacks", "meta": "30s brisk / 30s easy walk \u00d7 2", "tip": "Step one foot out at a time while raising arms overhead; completely knee-friendly."}, {"name": "Half Squat with Overhead Reach", "meta": "30s brisk / 30s easy walk \u00d7 2", "tip": "Shallow comfortable squat, then stand tall and reach arms up smoothly."}, {"name": "Standing Cross-Body Knee-to-Elbow", "meta": "30s brisk / 30s easy walk \u00d7 2", "tip": "Bring right elbow gently toward left knee, then switch\u2014works waist and cardio together."}, {"name": "Light Shadow Punches (Front & Up)", "meta": "30s brisk / 30s easy walk \u00d7 2", "tip": "Empty hands or very light 0.5\u20131 kg weights; fun, energizing cardio finisher."}], "yoga": [{"name": "Sukhasana + Deep Belly Breathing", "meta": "1 min", "tip": "Sit cross-legged comfortably; inhale deeply into the belly for 4s, exhale softly for 6s."}, {"name": "Marjaryasana\u2013Bitilasana (Cat-Cow Pose)", "meta": "1 min", "tip": "Flow gently between arching and rounding your spine\u2014amazing daily relief for back stiffness."}, {"name": "Balasana (Child's Pose)", "meta": "1 min", "tip": "Sit hips back toward heels, rest forehead on mat or pillow, relax shoulders completely."}, {"name": "Bhujangasana (Gentle Cobra Pose)", "meta": "1 min", "tip": "Keep lift low and comfortable; opens the chest and strengthens the lower back safely."}, {"name": "Tadasana with Overhead Stretch", "meta": "1 min", "tip": "Interlace fingers overhead, stretch tall from toes to fingertips to lengthen the entire spine."}, {"name": "Vrikshasana (Tree Pose)", "meta": "1 min (30s each side)", "tip": "Rest foot gently on ankle or calf (avoid knee); keep a hand near a wall if helpful."}, {"name": "Setu Bandhasana (Gentle Bridge Pose)", "meta": "1 min", "tip": "Lift hips smoothly on an inhale; strengthens glutes, pelvic floor, and lower back."}, {"name": "Baddha Konasana (Butterfly Pose)", "meta": "1 min", "tip": "Opens tight hips and supports reproductive & pelvic circulation."}, {"name": "Viparita Karani (Legs-Up-the-Wall Pose)", "meta": "1 min", "tip": "Lie on back with legs resting gently up a wall\u2014relieves tired legs and calms the nervous system."}, {"name": "Shavasana + Anulom Vilom", "meta": "1 min", "tip": "Rest quietly with soft eyes and slow breathing to finish feeling refreshed."}]};
+    const PAGE_KEY = "workout_30day_mother";
+    const LAST_DAY_KEY = "workout_30day_lastday_mother";
+    const DATA = {"presets": [{"name": "10-Min Light Full Body", "desc": "40s gentle work / 20s rest \u2022 10 rounds", "work": 40, "rest": 20, "rounds": 10}, {"name": "Light HIIT (10 Min)", "desc": "30s brisk / 30s recovery \u2022 10 rounds", "work": 30, "rest": 30, "rounds": 10}, {"name": "10-Min Daily Yoga", "desc": "1 min per asana \u2022 10 rounds", "work": 60, "rest": 0, "rounds": 10}, {"name": "Gentle Rest Timer", "desc": "45s recovery countdown", "work": 45, "rest": 0, "rounds": 1}], "weeks": [{"label": "Week 1", "range": "Days 1\u20137", "startDay": 1, "endDay": 7, "shortTheme": "Foundation & DB RDL", "theme": "Gentle Foundation, Light Dumbbell RDL & Light Barbell Box Squat", "description": "Builds comfortable daily movement with light dumbbells (1\u20133 kg), introduces Light Dumbbell Romanian Deadlifts for posture, and uses a light barbell ONLY for supported Chair/Box Squats.", "fbSub": "Week 1 Light Circuit: 2 gentle rounds \u00d7 5 moves (40s comfortable pace / 20s rest = 10 mins). Alternates Plan A & B.", "hiitSub": "Week 1 Low-Impact HIIT: Zero jumping! 30s brisk / 30s easy walk \u00d7 2 rounds (10 mins).", "yogaSub": "Week 1 Yoga: 10-minute Gentle Spine, Back Care & Stress-Relief asanas.", "fullbody": [[{"name": "Light Dumbbell Chair Squats", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Tap hips gently to a chair behind you while holding 1\u20132 kg dumbbells at sides."}, {"name": "Wall or Kitchen-Counter Push-Ups", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Keep body straight and lower chest gently toward wall\u2014zero wrist strain."}, {"name": "Light Dumbbell Bent-Over Rows", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Slight hip hinge; pull elbows back gently to open shoulders and posture."}, {"name": "Alternating Standing Knee Raises", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Lift one knee comfortably to waist height while standing tall."}, {"name": "Bird-Dog (Hands & Knees Balance)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Extend opposite arm and leg slowly while keeping lower back steady."}], [{"name": "Light Dumbbell Romanian Deadlift", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Soft knees, glide dumbbells along thighs as hips push back, stand tall and squeeze glutes."}, {"name": "Light Dumbbell Overhead Reach & Press", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Press 1\u20132 kg dumbbells gently overhead without arching lower back."}, {"name": "Glute Bridges (On Mat)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Press through heels and lift hips smoothly to tone glutes and protect lower back."}, {"name": "Light Dumbbell Bicep Curls", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Smooth controlled curls with relaxed shoulders."}, {"name": "Modified Dead Bug (Heel Taps)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Keep lower back flat on mat while tapping one heel gently down at a time."}]], "muscleDays": [{"dayLabel": "Day 1 of Week", "focus": "Arms & Shoulders (Dumbbells)", "note": "Week 1 Upper Tone: Use 1\u20133 kg dumbbells with smooth, unhurried reps.", "exercises": [{"name": "Light Dumbbell Bicep Curls", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Keep elbows softly by sides; lift smoothly and lower slowly."}, {"name": "Seated Light Dumbbell Overhead Press", "meta": "3 \u00d7 10\u201312 reps", "equip": "Light Dumbbells", "tip": "Sit tall on a chair for extra lower-back support."}, {"name": "Light Dumbbell Lateral Raises", "meta": "2 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Raise arms gently to shoulder level with soft elbows."}, {"name": "Forward & Backward Arm Circles", "meta": "2 \u00d7 30s each", "equip": "Bodyweight", "tip": "Light toning and shoulder joint mobility."}]}, {"dayLabel": "Day 2 of Week", "focus": "Legs & Glutes (Light Barbell Squat + DB RDL)", "note": "Week 1 Legs: Uses a light/empty barbell ONLY for Box/Chair Squats, paired with Dumbbell RDL.", "exercises": [{"name": "Light Barbell Box / Chair Squats", "meta": "3 \u00d7 10\u201312 reps", "equip": "Light Barbell (Squat Only)", "tip": "Rest an empty or very lightly loaded barbell comfortably across upper back; tap chair gently and stand tall."}, {"name": "Light Dumbbell Romanian Deadlift (RDL)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Soft knees, push hips back with flat back until gentle hamstring stretch."}, {"name": "Dumbbell Glute Bridges (Mat)", "meta": "3 \u00d7 12\u201315 reps", "equip": "Light Dumbbell", "tip": "Rest one light dumbbell across hips; pause 2 seconds at top."}, {"name": "Standing Calf Raises (Wall Support)", "meta": "3 \u00d7 15 reps", "equip": "Bodyweight / DB", "tip": "Rise onto tiptoes smoothly to support leg circulation."}]}, {"dayLabel": "Day 3 of Week", "focus": "Back & Posture (Dumbbells)", "note": "Week 1 Back: Relieves daily neck/shoulder tightness with light dumbbells.", "exercises": [{"name": "Light Dumbbell Bent-Over Rows", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Slight hip hinge; squeeze shoulder blades together gently."}, {"name": "Single-Arm Supported Dumbbell Row", "meta": "3 \u00d7 10 / side", "equip": "Light Dumbbell", "tip": "Place free hand on chair seat for full back comfort."}, {"name": "Wall Angels", "meta": "2 \u00d7 10 reps", "equip": "Bodyweight", "tip": "Slide arms slowly up and down against a wall to open posture."}, {"name": "Seated Dumbbell Shoulder Blade Squeezes", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Draw shoulders down and back gently."}]}, {"dayLabel": "Day 4 of Week", "focus": "Core & Pelvic Stability", "note": "Week 1 Core: Gentle mat work\u2014breathe steadily on every rep.", "exercises": [{"name": "Modified Dead Bug", "meta": "3 \u00d7 10 reps", "equip": "Yoga Mat", "tip": "Tap one heel gently to mat while pressing lower back flat."}, {"name": "Incline or Knee Plank", "meta": "3 \u00d7 20\u201330s", "equip": "Yoga Mat", "tip": "Hands on sturdy counter/bed or knees on mat; gentle belly brace."}, {"name": "Pelvic Tilts (On Mat)", "meta": "2 \u00d7 12 reps", "equip": "Yoga Mat", "tip": "Gently press lower back into floor, hold 3s, release\u2014great for lower back care."}, {"name": "Seated Gentle Dumbbell Torso Twists", "meta": "2 \u00d7 10 / side", "equip": "Light Dumbbell", "tip": "Sit tall holding 1 light dumbbell at chest; rotate softly."}]}, {"dayLabel": "Day 5 of Week", "focus": "Chest & Triceps (Dumbbells)", "note": "Week 1 Chest: Comfortable floor pressing and wall push-ups.", "exercises": [{"name": "Light Dumbbell Floor Press", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Lie on mat with knees bent; press light dumbbells gently over chest."}, {"name": "Wall or Knee Push-Ups", "meta": "3 \u00d7 10\u201312 reps", "equip": "Bodyweight", "tip": "Keep elbows at 45\u00b0 and exhale as you push away."}, {"name": "Light Dumbbell Tricep Kickbacks", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Keep upper arms tucked; extend forearms smoothly behind you."}, {"name": "Doorway Chest Opener Stretch", "meta": "2 \u00d7 30s", "equip": "Bodyweight", "tip": "Opens chest muscles after pressing."}]}, {"dayLabel": "Day 6 of Week", "focus": "Light Toning & Balance (Dumbbells)", "note": "Week 1 Saturday: Energizing light dumbbell flow.", "exercises": [{"name": "Step-Touch with Light Dumbbell Overhead Reach", "meta": "2 \u00d7 45s", "equip": "Light Dumbbells", "tip": "Smooth rhythmic side-stepping."}, {"name": "Shallow Dumbbell Step-Back Lunges", "meta": "2 \u00d7 10 / leg", "equip": "Light Dumbbells", "tip": "Short comfortable step back; hold wall if helpful."}, {"name": "Standing Light Dumbbell Side Bends", "meta": "2 \u00d7 12 / side", "equip": "Light Dumbbell", "tip": "Gentle waist reach without leaning forward."}, {"name": "Single-Leg Balance Hold", "meta": "2 \u00d7 30s / leg", "equip": "Bodyweight", "tip": "Stand near wall; improves ankle stability and focus."}]}, {"dayLabel": "Day 7 of Week", "focus": "Restorative Stretch & Pranayama", "note": "Active rest day to recharge for Week 2.", "exercises": [{"name": "Slow Neck & Shoulder Rolls", "meta": "2 mins", "equip": "Bodyweight", "tip": "Release tension gently."}, {"name": "Seated Hamstring & Calf Stretch", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Mild pleasant stretch\u2014never force."}, {"name": "Baddha Konasana (Butterfly Stretch)", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Soles of feet together, relax hips."}, {"name": "Anulom Vilom (Alternate Nostril Breathing)", "meta": "4 mins", "equip": "Yoga Mat", "tip": "Calm breathwork for energy and deep sleep."}]}], "hiit": [[{"name": "Brisk Marching in Place with Arm Swings", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Lift knees comfortably and swing arms briskly\u2014zero jumping."}, {"name": "Low-Impact Step-Out Jacks", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Step one foot out at a time while lifting arms overhead."}, {"name": "Half Squat with Overhead Reach", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Shallow comfortable squat, then reach arms tall."}, {"name": "Standing Cross-Body Knee-to-Elbow", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Gentle waist twist + cardio."}, {"name": "Light Shadow Punches", "meta": "30s / 30s \u00d7 2", "equip": "Empty Hands / 1kg DB", "tip": "Fun energizing finish."}], [{"name": "Side-to-Side Step Touch with Bicep Curl", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Brisk step-touch with 1 kg dumbbells or empty hands."}, {"name": "Heel Taps Front with Arm Push", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Alternate tapping heels forward while pressing palms out."}, {"name": "Standing Butt Kicks (No Jump)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Curl heel toward glute smoothly at brisk walking pace."}, {"name": "Overhead Reach & Pull-Down March", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Pull elbows toward ribs as each knee lifts."}, {"name": "Fast Step-Back Taps", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Quick light toe taps behind you\u2014knee-friendly cardio."}]], "yoga": [[{"name": "Sukhasana + Deep Belly Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Inhale 4s into belly, exhale softly for 6s."}, {"name": "Marjaryasana-Bitilasana (Cat-Cow Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Relieves daily lower and upper back stiffness."}, {"name": "Balasana (Child's Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Rest forehead softly on mat or pillow."}, {"name": "Bhujangasana (Gentle Cobra Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Keep lift low and comfortable for spine care."}, {"name": "Tadasana with Overhead Stretch", "meta": "1 min", "equip": "Yoga Mat", "tip": "Lengthen full spine from heels to fingertips."}, {"name": "Vrikshasana (Tree Pose)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Foot on ankle or calf; wall support welcome."}, {"name": "Setu Bandhasana (Gentle Bridge Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Strengthens glutes, pelvic floor, and back."}, {"name": "Baddha Konasana (Butterfly Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Opens tight hips gently."}, {"name": "Viparita Karani (Legs-Up-the-Wall Pose)", "meta": "1 min", "equip": "Wall / Mat", "tip": "Relieves tired legs and calms the mind."}, {"name": "Shavasana + Anulom Vilom", "meta": "1 min", "equip": "Yoga Mat", "tip": "Finish feeling refreshed and calm."}], [{"name": "Seated Neck & Shoulder Circles", "meta": "1 min", "equip": "Yoga Mat", "tip": "Slow breaths, relaxed jaw."}, {"name": "Seated Side Bend (Parsva Sukhasana)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Stretch side waist gently with each inhale."}, {"name": "Adho Mukha Svanasana (Gentle Downward Dog)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Bend knees generously so back stays long."}, {"name": "Anjaneyasana (Gentle Low Lunge)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Cushion back knee with folded towel."}, {"name": "Paschimottanasana (Gentle Seated Forward Fold)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Soft knees; reach only as far as comfortable."}, {"name": "Supta Matsyendrasana (Gentle Supine Twist)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Releases lower-back tension completely."}, {"name": "Apanasana (Knees-to-Chest Hug)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Gentle rock side to side."}, {"name": "Shavasana + Deep Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Quiet restorative finish."}]]}, {"label": "Week 2", "range": "Days 8\u201314", "startDay": 8, "endDay": 14, "shortTheme": "DB Good Mornings", "theme": "Dumbbell Good Mornings, Light Barbell Squats & Upper-Back Tone", "description": "Introduces Light Dumbbell Good Mornings (no barbell on back for hinges\u2014barbell used ONLY for Parallel Squats!), Hammer Curls, Arnold Presses, and Hip-Opening Yoga.", "fbSub": "Week 2 Light Circuit: 2 gentle rounds \u00d7 5 fresh dumbbell/bodyweight moves (40s / 20s = 10 mins).", "hiitSub": "Week 2 Low-Impact HIIT: Brisk dumbbell-assisted & zero-jump intervals (30s / 30s \u00d7 2 = 10 mins).", "yogaSub": "Week 2 Yoga: 10-minute Hip Mobility, Posture & Pelvic Wellness asanas.", "fullbody": [[{"name": "Light Dumbbell Good Mornings", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Hold 1\u20132 kg dumbbells softly at shoulders or chest, soft knees, hinge hips back with flat back, stand tall."}, {"name": "Light Dumbbell Squat to Curl", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Comfortable squat, stand tall and perform one smooth bicep curl."}, {"name": "Incline Push-Ups (Bed / Counter)", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Slightly lower surface than Week 1 wall push-ups if comfortable."}, {"name": "Dumbbell Upright Pull (Wide Grip)", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Pull light dumbbells gently to chest height with elbows wide."}, {"name": "Glute Bridge March (Mat)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Hold gentle bridge and lift one foot 2 inches off mat at a time."}], [{"name": "Dumbbell Sumo (Wide) Squats", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbell", "tip": "Wide stance, toes slightly out; hold one dumbbell at chest."}, {"name": "Alternating Dumbbell Front Raises", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Raise one arm smoothly to shoulder height, lower with control."}, {"name": "Standing Side Leg Lifts", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Hold chair/wall lightly; tones outer thighs and hips."}, {"name": "Light Dumbbell Bent-Over Rear Flyes", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Great for upper-back posture and rounded shoulders."}, {"name": "Seated Knee Tucks (On Chair or Mat)", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Sit tall, lift knees gently using lower abs."}]], "muscleDays": [{"dayLabel": "Day 1 of Week", "focus": "Arms & Shoulders (Dumbbells)", "note": "Week 2 Upper Tone: Hammer curls and gentle Arnold presses with light dumbbells.", "exercises": [{"name": "Light Dumbbell Hammer Curls", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Palms facing inward; gentle on wrists and great for arm definition."}, {"name": "Seated Light Dumbbell Arnold Press", "meta": "3 \u00d7 10 reps", "equip": "Light Dumbbells", "tip": "Start palms facing you, rotate softly outward as you press up."}, {"name": "Light Dumbbell Front Raises", "meta": "2 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Lift smoothly to shoulder height\u2014no swinging."}, {"name": "Seated Overhead Light Dumbbell Tricep Extension", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbell", "tip": "Hold one light dumbbell with both hands behind head and extend cleanly."}]}, {"dayLabel": "Day 2 of Week", "focus": "Legs & Glutes (Light Barbell Squat + DB Good Morning)", "note": "Week 2 Legs: Barbell used ONLY for Light Barbell Squats; Dumbbell Good Mornings build glutes & hamstrings safely.", "exercises": [{"name": "Light Barbell Parallel Squats", "meta": "3 \u00d7 10\u201312 reps", "equip": "Light Barbell (Squat Only)", "tip": "Light/empty barbell on upper back; squat comfortably to a depth that feels great on knees."}, {"name": "Light Dumbbell Good Mornings", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Hold light dumbbells at chest or shoulders; hinge hips back with proud chest, squeeze glutes to stand."}, {"name": "Clamshells (Side-Lying on Mat)", "meta": "3 \u00d7 15 / side", "equip": "Yoga Mat", "tip": "Keep feet together and lift top knee gently to activate outer glutes."}, {"name": "Dumbbell Seated Calf Raises", "meta": "3 \u00d7 15 reps", "equip": "Light Dumbbells", "tip": "Rest dumbbells on knees while seated on chair; rise smoothly onto toes."}]}, {"dayLabel": "Day 3 of Week", "focus": "Back & Posture (Dumbbells)", "note": "Week 2 Back: Dumbbell reverse flyes and gentle floor back strengtheners.", "exercises": [{"name": "Light Dumbbell Underhand Rows", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Palms facing forward/up; pull elbows snugly toward waist."}, {"name": "Bent-Over Light Dumbbell Rear Delt Flyes", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Use 1\u20132 kg dumbbells; open arms gently to sides to strengthen upper back."}, {"name": "Gentle Alternate-Arm/Leg Superman", "meta": "2 \u00d7 10 / side", "equip": "Yoga Mat", "tip": "Lift right arm & left leg just 2\u20133 inches off floor, hold 2s."}, {"name": "Light Dumbbell Shrugs", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Lift shoulders gently and relax them all the way down."}]}, {"dayLabel": "Day 4 of Week", "focus": "Core & Lower-Back Care", "note": "Week 2 Core: Side stability and gentle bridge holds.", "exercises": [{"name": "Modified Side Plank (Knees Bent)", "meta": "3 \u00d7 20s / side", "equip": "Yoga Mat", "tip": "Rest on forearm and bent knees; lifts waist gently with zero strain."}, {"name": "Bird-Dog with 2-Second Hold", "meta": "3 \u00d7 10 / side", "equip": "Yoga Mat", "tip": "Pause calmly at full extension before switching."}, {"name": "Heel Slides (On Mat)", "meta": "3 \u00d7 12 reps", "equip": "Yoga Mat", "tip": "Keep lower back pressed flat as you slide one heel out and back."}, {"name": "Standing Light Dumbbell Suitcase March", "meta": "2 \u00d7 30s / side", "equip": "Light Dumbbell", "tip": "Hold one dumbbell at side and march tall without leaning."}]}, {"dayLabel": "Day 5 of Week", "focus": "Chest & Upper Body (Dumbbells)", "note": "Week 2 Chest: Dumbbell squeeze press and floor flyes.", "exercises": [{"name": "Light Dumbbell Squeeze Press (Floor)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Press two light dumbbells softly together above chest as you lift."}, {"name": "Light Dumbbell Floor Chest Flyes", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Soft elbows; open gently until upper arms touch mat."}, {"name": "Knee Push-Ups (Mat)", "meta": "3 \u00d7 10 reps", "equip": "Yoga Mat", "tip": "Cushion knees on mat; keep core gently braced."}, {"name": "Light Dumbbell Floor Pullover", "meta": "2 \u00d7 12 reps", "equip": "Light Dumbbell", "tip": "Hold one light dumbbell with both hands and reach gently overhead."}]}, {"dayLabel": "Day 6 of Week", "focus": "Full-Body Light Dumbbell Flow", "note": "Week 2 Saturday: Smooth coordination and stamina.", "exercises": [{"name": "Light Dumbbell Goblet Squat to Reach", "meta": "3 \u00d7 10 reps", "equip": "Light Dumbbell", "tip": "Shallow squat, then press dumbbell smoothly up."}, {"name": "Standing Dumbbell Cross-Body Punches", "meta": "2 \u00d7 40s", "equip": "Light Dumbbells", "tip": "1 kg dumbbells or empty hands; rotate hips gently."}, {"name": "Chair-Supported Side Leg Lifts", "meta": "3 \u00d7 12 / side", "equip": "Bodyweight", "tip": "Controlled lift and slow lower."}, {"name": "Heel-to-Toe Balance Walk", "meta": "2 \u00d7 40s", "equip": "Bodyweight", "tip": "Walk slowly in a straight line to sharpen balance."}]}, {"dayLabel": "Day 7 of Week", "focus": "Restorative Mobility & Breath", "note": "Active rest before Week 3.", "exercises": [{"name": "Cat-Cow & Thread-the-Needle Stretch", "meta": "3 mins", "equip": "Yoga Mat", "tip": "Opens upper back and shoulders gently."}, {"name": "Figure-4 Reclined Glute Stretch", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Ankle across opposite knee on back\u2014wonderful after squats and Good Mornings."}, {"name": "Seated Forward Stretch", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Soft knees, long calm exhales."}, {"name": "Bhramari Pranayama (Humming Bee Breath)", "meta": "3 mins", "equip": "Yoga Mat", "tip": "Deeply calming nervous-system reset."}]}], "hiit": [[{"name": "Fast Step-Out Squats (Low Impact)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Step right into shallow squat, return center, step left\u2014zero jumping."}, {"name": "Light Dumbbell Overhead March", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Hold 1 kg dumbbells overhead (or hands up) and march briskly."}, {"name": "Standing Woodchoppers (Fast Tempo)", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbell", "tip": "Switch sides on round 2; works core and cardio together."}, {"name": "Low-Impact Front Kicks (Alternating)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Controlled waist-height kicks to elevate heart rate safely."}, {"name": "Brisk Boxing Uppercuts", "meta": "30s / 30s \u00d7 2", "equip": "Empty Hands / 1kg DB", "tip": "Fun, upbeat cardio closer."}], [{"name": "Grapevine / Side-Step Shuffle (Walk Pace)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Smooth lateral stepping across the room."}, {"name": "Step-Back Tap with Overhead Reach", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Tap toe back while sweeping arms overhead."}, {"name": "Light Dumbbell Fast Hammer Punches", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Quick alternating punches at chest height."}, {"name": "Standing Side Crunches (Knee to Elbow)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Great oblique and heart-rate boost."}, {"name": "Brisk In-Place Walk with Arm Circles", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Keep posture tall and breathing rhythmic."}]], "yoga": [[{"name": "Gentle Surya Namaskar (Modified)", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Step back gently instead of jumping; drop knees on plank."}, {"name": "Virabhadrasana II (Warrior II)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Builds leg endurance and open hips."}, {"name": "Trikonasana (Triangle Pose)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Rest lower hand lightly on shin; lengthen waist."}, {"name": "Malasana (Supported Garland Squat)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Sit on a cushion/pillow if heels lift\u2014great for pelvic floor."}, {"name": "Supta Kapotasana (Reclined Pigeon / Figure-4)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Gentle hip & glute release on your back."}, {"name": "Setu Bandhasana (Bridge Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Strengthens back and glutes safely."}, {"name": "Supta Baddha Konasana (Reclined Butterfly)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Place pillows under knees if helpful."}, {"name": "Shavasana + 4-6 Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Inhale 4s, exhale 6s."}], [{"name": "Seated Cat-Cow (Sukhasana Flow)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Hands on knees; arch and round spine gently."}, {"name": "Parivrtta Sukhasana (Seated Easy Twist)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Sit tall and twist softly to relieve back stiffness."}, {"name": "Balasana (Wide-Knee Child's Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Knees wide, big toes touching\u2014deep hip calm."}, {"name": "Salabhasana (Gentle Half Locust)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Lift chest lightly off mat to strengthen posture muscles."}, {"name": "Janu Sirsasana (Seated Head-to-Knee Fold)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Gentle hamstring stretch with tall spine."}, {"name": "Viparita Karani (Legs-Up-the-Wall Pose)", "meta": "2 mins", "equip": "Wall / Mat", "tip": "Refreshes circulation in legs and feet."}, {"name": "Anulom Vilom + Quiet Rest", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Balances mind and body."}]]}, {"label": "Week 3", "range": "Days 15\u201321", "startDay": 15, "endDay": 21, "shortTheme": "Balance & Staggered RDL", "theme": "Unilateral Toning, Staggered Dumbbell RDL & Light Barbell Sumo Squat", "description": "Builds left-right strength symmetry using Kickstand/Staggered Dumbbell RDLs, Single-Arm Dumbbell Presses, Alternating Rows, Balance Yoga, and a Light Barbell ONLY for Wide/Sumo Squats.", "fbSub": "Week 3 Light Circuit: 2 rounds \u00d7 5 unilateral dumbbell & balance moves (40s / 20s = 10 mins).", "hiitSub": "Week 3 Low-Impact HIIT: Energetic zero-jump coordination intervals (30s / 30s \u00d7 2 = 10 mins).", "yogaSub": "Week 3 Yoga: 10-minute Balance, Standing Strength & Shoulder-Opening flow.", "fullbody": [[{"name": "Kickstand (Staggered) Dumbbell RDL", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Rest back toes lightly behind you for balance; hinge on front leg, switch sides on round 2."}, {"name": "Alternating Dumbbell Overhead Press", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Press one light dumbbell up at a time while standing tall."}, {"name": "Light Dumbbell Split Squats (Shallow)", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Switch legs on round 2; drop smoothly only as deep as knees love."}, {"name": "Alternating Dumbbell Bent-Over Rows", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Row right then left with flat, calm back."}, {"name": "Standing Cross-Body Dumbbell Chop", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbell", "tip": "Gentle diagonal core rotation; switch sides on round 2."}], [{"name": "Dumbbell Goblet Squat with Pause", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbell", "tip": "Pause 1 second at bottom of squat, stand smoothly."}, {"name": "Single-Arm Light Dumbbell Floor Press", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbell", "tip": "Switch arms on round 2; gently wakes up core stability."}, {"name": "Standing Dumbbell Bicep Curl to Lateral Raise", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "1 smooth curl + 1 gentle side raise."}, {"name": "Donkey Kicks (Hands & Knees on Mat)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Press heel gently toward ceiling; switch legs on round 2."}, {"name": "Knee Plank Shoulder Taps", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Knees on mat; tap opposite shoulder slowly."}]], "muscleDays": [{"dayLabel": "Day 1 of Week", "focus": "Arms & Shoulders (Unilateral Dumbbells)", "note": "Week 3 Upper Tone: Alternating arm work for balanced tone.", "exercises": [{"name": "Alternating Light Dumbbell Bicep Curls", "meta": "3 \u00d7 12 / arm", "equip": "Light Dumbbells", "tip": "Focus on smooth control without rocking torso."}, {"name": "Single-Arm Seated Dumbbell Press", "meta": "3 \u00d7 10 / arm", "equip": "Light Dumbbell", "tip": "Builds shoulder tone and core posture."}, {"name": "Light Dumbbell W-Raises (Posture)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Bent elbows lifted into a 'W' shape\u2014great for shoulder health."}, {"name": "Dumbbell Lying Floor Tricep Extensions", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Lower dumbbells gently toward shoulders, extend cleanly up."}]}, {"dayLabel": "Day 2 of Week", "focus": "Legs & Glutes (Light Barbell Sumo Squat + Staggered DB RDL)", "note": "Week 3 Legs: Barbell used ONLY for Light Barbell Sumo Squats; paired with Kickstand Dumbbell RDL.", "exercises": [{"name": "Light Barbell Sumo (Wide-Stance) Squats", "meta": "3 \u00d7 12 reps", "equip": "Light Barbell (Squat Only)", "tip": "Wide comfortable stance, toes turned slightly out; targets inner thighs & glutes gently."}, {"name": "Kickstand (Staggered) Dumbbell Romanian Deadlift", "meta": "3 \u00d7 10 / leg", "equip": "Light Dumbbells", "tip": "Back toe propped lightly for balance; hinge cleanly over front leg."}, {"name": "Fire Hydrants (Hands & Knees)", "meta": "3 \u00d7 12 / side", "equip": "Yoga Mat", "tip": "Lift bent knee out to side gently to strengthen hips."}, {"name": "Single-Leg Supported Calf Raises", "meta": "2 \u00d7 12 / side", "equip": "Bodyweight", "tip": "Hold wall gently for balance."}]}, {"dayLabel": "Day 3 of Week", "focus": "Back & Posture (Dumbbells)", "note": "Week 3 Back: Unilateral rows and gentle thoracic mobility.", "exercises": [{"name": "Single-Arm Chair-Supported Dumbbell Row", "meta": "3 \u00d7 12 / side", "equip": "Light Dumbbell", "tip": "Slow 2-second lower on every rep."}, {"name": "Dumbbell Good Morning (Bodyweight or Light DB)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Hold dumbbells gently at chest; builds lower-back endurance and glutes."}, {"name": "Prone Y-T-W Arm Lifts (No Weight)", "meta": "2 \u00d7 8 each", "equip": "Yoga Mat", "tip": "Lie face down and lift arms softly into Y, T, and W shapes."}, {"name": "Standing Chest & Shoulder Towel Stretch", "meta": "2 \u00d7 30s", "equip": "Towel", "tip": "Hold a towel wide behind back and gently lift chest."}]}, {"dayLabel": "Day 4 of Week", "focus": "Core & Balance Stability", "note": "Week 3 Core: Gentle rotational & mat endurance.", "exercises": [{"name": "Dead Bug (Opposite Arm & Leg)", "meta": "3 \u00d7 10 reps", "equip": "Yoga Mat", "tip": "Move slowly and exhale as arm/leg extend."}, {"name": "Knee Plank (30\u201340s)", "meta": "3 \u00d7 30\u201340s", "equip": "Yoga Mat", "tip": "Steady core brace with relaxed neck."}, {"name": "Glute Bridge with March", "meta": "3 \u00d7 10 / leg", "equip": "Yoga Mat", "tip": "Keep hips level while lifting alternating feet softly."}, {"name": "Standing Light Dumbbell Woodchoppers", "meta": "2 \u00d7 10 / side", "equip": "Light Dumbbell", "tip": "Smooth diagonal rotation from hip to shoulder."}]}, {"dayLabel": "Day 5 of Week", "focus": "Chest & Triceps (Dumbbells)", "note": "Week 3 Chest: Alternating presses and chair dips prep.", "exercises": [{"name": "Alternating Light Dumbbell Floor Press", "meta": "3 \u00d7 10 / arm", "equip": "Light Dumbbells", "tip": "Hold one dumbbell up while pressing the other."}, {"name": "Light Dumbbell Chest Flye (Mat)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Gentle stretch, smooth squeeze."}, {"name": "Wall Push-Up with 2-Second Pause", "meta": "3 \u00d7 12 reps", "equip": "Bodyweight", "tip": "Pause briefly near wall before pushing away."}, {"name": "Seated Dumbbell Tricep Kickbacks (Hinged)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Sit on edge of chair, lean slightly forward, extend arms back."}]}, {"dayLabel": "Day 6 of Week", "focus": "Tone & Coordination Flow", "note": "Week 3 Saturday: Light active endurance.", "exercises": [{"name": "Dumbbell Step-Up (Low Step or Floor March)", "meta": "3 \u00d7 10 / leg", "equip": "Light Dumbbells", "tip": "Use bottom stair step or high-knee march if no step available."}, {"name": "Light Dumbbell Curl to Press", "meta": "3 \u00d7 10 reps", "equip": "Light Dumbbells", "tip": "Smooth continuous upper-body combo."}, {"name": "Standing Hip Circles & Leg Swings", "meta": "2 mins", "equip": "Bodyweight", "tip": "Hold chair for support; frees up hip joints."}, {"name": "Single-Leg Balance with Arm Reach", "meta": "2 \u00d7 30s / leg", "equip": "Bodyweight", "tip": "Stand near wall; reach arms gently overhead."}]}, {"dayLabel": "Day 7 of Week", "focus": "Restorative Yoga & Deep Stretch", "note": "Recharge peacefully for Week 4.", "exercises": [{"name": "Full-Body Morning Stretch (Lying on Mat)", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Reach fingers overhead and toes long."}, {"name": "Supine Hamstring Towel Stretch", "meta": "2 mins (1 min/side)", "equip": "Towel / Mat", "tip": "Loop towel around foot for comfortable hamstring length."}, {"name": "Seated Butterfly & Side Stretch", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Relax shoulders down."}, {"name": "Deep 4-7-8 Relaxing Breath", "meta": "4 mins", "equip": "Yoga Mat", "tip": "Inhale 4s, hold 7s, exhale 8s softly."}]}], "hiit": [[{"name": "Low-Impact Speed Skater Steps", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Step smoothly side to side tapping back foot behind\u2014no jumping."}, {"name": "Light Dumbbell Jab-Cross March", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Walk briskly in place while throwing light controlled punches."}, {"name": "Sumo Half-Squat Pulses (Gentle)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Small comfortable pulses in wide stance."}, {"name": "Standing Opposite Toe/Shin Touches", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Lift straight leg gently to waist height and reach opposite hand."}, {"name": "Step-Out Jacks (Double Arms)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Energetic zero-impact finish."}], [{"name": "Chair Sit-to-Stand (Brisk Pace)", "meta": "30s / 30s \u00d7 2", "equip": "Chair", "tip": "Controlled quick sit-to-stands\u2014super functional cardio."}, {"name": "Standing Mountain Climbers (No Floor)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Reach opposite arm up as knee drives up rapidly."}, {"name": "Side-Step with Light Dumbbell Row Pull", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Pull elbows back on every side step."}, {"name": "Standing Oblique Knee Pulls", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Switch sides on round 2."}, {"name": "Brisk Walk Around Room", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Swing arms briskly to keep heart rate up comfortably."}]], "yoga": [[{"name": "Tadasana (Mountain Pose) + Ankle Balance", "meta": "1 min", "equip": "Yoga Mat", "tip": "Lift gently onto tiptoes on inhale, lower on exhale."}, {"name": "Vrikshasana (Tree Pose)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Steady gaze; builds focus and leg balance."}, {"name": "Virabhadrasana I (Warrior I)", "meta": "1 min (30s/side)", "equip": "Yoga Mat", "tip": "Opens hip flexors and strengthens thighs."}, {"name": "Utkatasana (Gentle Chair Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Sit hips gently back with hands at heart or overhead."}, {"name": "Gomukhasana Arms (Shoulder Stretch)", "meta": "2 mins (1 min/side)", "equip": "Towel / Mat", "tip": "Hold a towel behind back to open tight shoulders."}, {"name": "Setu Bandhasana (Bridge Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Opens chest and activates glutes."}, {"name": "Balasana (Child's Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Soften jaw and shoulders."}, {"name": "Shavasana + Calm Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Quiet restorative finish."}], [{"name": "Utthita Parsvakonasana (Extended Side Angle \u2014 Gentle)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Rest forearm softly on front thigh and sweep top arm overhead."}, {"name": "Prasarita Padottanasana (Wide-Leg Forward Fold)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Keep hands on blocks/chair or floor with soft knees."}, {"name": "Marjaryasana-Bitilasana (Cat-Cow Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Smooth spinal wave."}, {"name": "Bhujangasana (Gentle Cobra)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Opens chest after desk/household work."}, {"name": "Ardha Matsyendrasana (Gentle Seated Twist)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Sit tall and twist gently."}, {"name": "Viparita Karani (Legs-Up-the-Wall)", "meta": "2 mins", "equip": "Wall / Mat", "tip": "Eases tired legs immediately."}, {"name": "Nadi Shodhana (Alternate Nostril Breath)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Calm, balanced finish."}]]}, {"label": "Week 4", "range": "Days 22\u201330", "startDay": 22, "endDay": 30, "shortTheme": "Flow & 30-Day Finish", "theme": "Light Endurance Flows, Dumbbell Combos, Light Barbell Tempo Squats & Days 29\u201330 Finale", "description": "Brings everything together with smooth dumbbell combination flows, Dumbbell Sumo RDLs & Good Mornings, Light Barbell Tempo Squats (barbell ONLY for squats!), and a rewarding Days 29\u201330 celebration.", "fbSub": "Week 4 Light Flow: 2 rounds \u00d7 5 smooth dumbbell combo moves (40s / 20s = 10 mins).", "hiitSub": "Week 4 Low-Impact HIIT: Uplifting zero-jump endurance intervals (30s / 30s \u00d7 2 = 10 mins).", "yogaSub": "Week 4 Yoga: 10-minute Complete Full-Body Flow & Deep Relaxation.", "fullbody": [[{"name": "Dumbbell Good Morning to Squat Flow", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "1 gentle Dumbbell Good Morning followed smoothly by 1 Dumbbell Squat."}, {"name": "Light Dumbbell Row to Tricep Kickback", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Row elbows back, extend arms gently behind you, return smoothly."}, {"name": "Light Dumbbell Reverse Lunge with Bicep Curl", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Shallow step back + curl as you return tall."}, {"name": "Knee or Wall Push-Ups", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Notice how much stronger your upper body feels compared to Week 1!"}, {"name": "Bird-Dog (Slow & Steady)", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Smooth opposite arm/leg reach."}], [{"name": "Dumbbell Sumo RDL to Upright Pull", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Wide-stance Dumbbell RDL, stand tall and pull light dumbbells gently to chest."}, {"name": "Seated or Standing Dumbbell Halo", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbell", "tip": "Circle one light dumbbell gently around head for shoulder mobility."}, {"name": "Glute Bridge with Light Dumbbell Press", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Hold bridge softly while pressing light dumbbells above chest."}, {"name": "Standing Side Leg Lifts with Arm Raise", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Smooth balance and hip toning."}, {"name": "Dead Bug Heel Taps", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Calm breath, flat lower back."}]], "muscleDays": [{"dayLabel": "Day 1 of Week", "focus": "Arms & Shoulders (Light Dumbbell Combos)", "note": "Week 4 Upper Tone: Smooth flowing dumbbell sets.", "exercises": [{"name": "Light Dumbbell Bicep Curl to Overhead Press", "meta": "3 \u00d7 10 reps", "equip": "Light Dumbbells", "tip": "Smooth rhythmic flow using 1\u20133 kg dumbbells."}, {"name": "Light Dumbbell Hammer Curl to Front Raise", "meta": "2 \u00d7 10 reps", "equip": "Light Dumbbells", "tip": "Keep shoulders relaxed away from ears."}, {"name": "Light Dumbbell Overhead Tricep Extension", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbell", "tip": "Seated or standing; smooth full extension."}, {"name": "Light Dumbbell Lateral Raise Pulses (Gentle)", "meta": "2 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Use very light weight (1 kg) for crisp shoulder tone."}]}, {"dayLabel": "Day 2 of Week", "focus": "Legs & Glutes (Light Barbell Tempo Squat + DB Sumo RDL)", "note": "Week 4 Legs: Barbell used ONLY for Light Barbell Tempo Squats; paired with Dumbbell Sumo RDL.", "exercises": [{"name": "Light Barbell Tempo Squats (3s Lower)", "meta": "3 \u00d7 10\u201312 reps", "equip": "Light Barbell (Squat Only)", "tip": "Lower gently for 3 seconds, stand tall smoothly\u2014builds control without heavy weight."}, {"name": "Light Dumbbell Sumo Romanian Deadlift", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Wide stance, dumbbells between legs; hinge hips back cleanly."}, {"name": "Dumbbell Glute Bridges (2s Squeeze)", "meta": "3 \u00d7 15 reps", "equip": "Light Dumbbell", "tip": "Strong glute squeeze at the top of every rep."}, {"name": "Standing Calf Raises (Slow Tempo)", "meta": "3 \u00d7 15 reps", "equip": "Bodyweight / DB", "tip": "Hold wall for support; 2s up, 2s down."}]}, {"dayLabel": "Day 3 of Week", "focus": "Back & Posture (Dumbbells)", "note": "Week 4 Back: Dumbbell Good Mornings & posture-perfect rows.", "exercises": [{"name": "Light Dumbbell Good Mornings", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Hold dumbbells softly at chest/shoulders; flat back, calm hip hinge."}, {"name": "Light Dumbbell Bent-Over Rows (2s Pause)", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Hold shoulder-blade squeeze 2 full seconds at top."}, {"name": "Light Dumbbell Reverse Flyes", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Open chest and strengthen upper back."}, {"name": "Wall Angels", "meta": "2 \u00d7 12 reps", "equip": "Bodyweight", "tip": "Tall posture finisher."}]}, {"dayLabel": "Day 4 of Week", "focus": "Core & Pelvic Wellness", "note": "Week 4 Core: Confident, gentle core endurance.", "exercises": [{"name": "Incline or Knee Plank", "meta": "3 \u00d7 35\u201345s", "equip": "Yoga Mat", "tip": "Notice your progress since Week 1's 20-second holds!"}, {"name": "Modified Side Plank (Knees Bent)", "meta": "2 \u00d7 25s / side", "equip": "Yoga Mat", "tip": "Smooth steady breathing."}, {"name": "Pelvic Tilts + Glute Bridge Flow", "meta": "3 \u00d7 12 reps", "equip": "Yoga Mat", "tip": "Tilt pelvis gently, then peel spine smoothly up into bridge."}, {"name": "Seated Light Dumbbell Russian Twists (Heels Down)", "meta": "2 \u00d7 14 twists", "equip": "Light Dumbbell", "tip": "Heels firmly on floor, tall spine, gentle side twists."}]}, {"dayLabel": "Day 5 of Week", "focus": "Chest & Upper Body (Dumbbells)", "note": "Week 4 Chest: Combined floor press & flye toning.", "exercises": [{"name": "Light Dumbbell Floor Press + Bridge Hold", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Hold gentle glute bridge while pressing light dumbbells."}, {"name": "Light Dumbbell Floor Flyes", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Slow, controlled stretch."}, {"name": "Incline or Knee Push-Ups", "meta": "3 \u00d7 12 reps", "equip": "Bodyweight", "tip": "Clean form on every rep."}, {"name": "Light Dumbbell Tricep Kickbacks", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Smooth squeeze at top."}]}, {"dayLabel": "Day 6 of Week", "focus": "Energizing Dumbbell & Balance Flow", "note": "Week 4 Saturday: Feel-good total-body tone.", "exercises": [{"name": "Light Dumbbell Goblet Squat to Overhead Press", "meta": "3 \u00d7 10 reps", "equip": "Light Dumbbell", "tip": "Hold one dumbbell at chest, squat, stand and press softly."}, {"name": "Shallow Alternating Reverse Lunges", "meta": "3 \u00d7 10 / leg", "equip": "Light Dumbbells", "tip": "Tall proud posture."}, {"name": "Standing Side Bends (Light Dumbbell)", "meta": "3 \u00d7 12 / side", "equip": "Light Dumbbell", "tip": "Gentle waist lengthening."}, {"name": "Tree Balance Hold (Near Wall)", "meta": "2 \u00d7 40s / leg", "equip": "Bodyweight", "tip": "Calm breath and steady focus."}]}, {"dayLabel": "Day 7 of Week", "focus": "Restorative Stretch (Pre-Finale)", "note": "Gentle recovery before your Days 29\u201330 celebration!", "exercises": [{"name": "Neck, Shoulder & Wrist Circles", "meta": "2 mins", "equip": "Bodyweight", "tip": "Gentle joint care."}, {"name": "Seated Hamstring & Butterfly Stretch", "meta": "3 mins", "equip": "Yoga Mat", "tip": "Relax hips and legs."}, {"name": "Child's Pose Side Stretch", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Walk hands left and right gently."}, {"name": "Anulom Vilom (Alternate Nostril Breathing)", "meta": "3 mins", "equip": "Yoga Mat", "tip": "Peaceful recharge."}]}], "hiit": [[{"name": "Brisk March with Light Dumbbell Punches", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "1 kg dumbbells or empty hands\u2014upbeat zero-jump cardio."}, {"name": "Low-Impact Step-Out Jacks", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Rhythmic and knee-friendly."}, {"name": "Half Squat to Calf Raise (No Jump)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Shallow squat straight onto tiptoes with arms overhead."}, {"name": "Standing Cross-Body Knee-to-Elbow", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Brisk comfortable waist crunch."}, {"name": "Side-Step Touch with Overhead Clap", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Fun, joyful finish."}], [{"name": "Fast Heel Taps with Bicep Curls", "meta": "30s / 30s \u00d7 2", "equip": "Light Dumbbells", "tip": "Light 1 kg dumbbells; upbeat rhythm."}, {"name": "Standing Butt Kicks (Walk Tempo)", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Zero impact on knees."}, {"name": "Diagonal Step-Back with Reach", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Gentle cardio + hip mobility."}, {"name": "Standing Mountain Climbers", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Drive knees comfortably while reaching skyward."}, {"name": "Shadow Uppercuts & Jabs", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Strong happy finish."}]], "yoga": [[{"name": "Gentle Surya Namaskar Flow", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Smooth breath-led movement."}, {"name": "Virabhadrasana II to Peaceful Warrior", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Flow gently from Warrior II into an overhead side stretch."}, {"name": "Balasana (Child's Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Deep calming breath."}, {"name": "Bhujangasana (Gentle Cobra)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Opens heart and chest."}, {"name": "Setu Bandhasana (Bridge Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Strengthens lower back and pelvic floor."}, {"name": "Baddha Konasana (Butterfly Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Hip release."}, {"name": "Viparita Karani (Legs-Up-the-Wall)", "meta": "1 min", "equip": "Wall / Mat", "tip": "Instant leg relaxation."}, {"name": "Shavasana + Gratitude Breath", "meta": "1 min", "equip": "Yoga Mat", "tip": "Quiet restorative finish."}], [{"name": "Sukhasana + Deep Belly Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Center mind and breath."}, {"name": "Marjaryasana-Bitilasana (Cat-Cow Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Spine lubrication."}, {"name": "Anahatasana (Gentle Puppy Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Releases shoulder and upper-back tightness."}, {"name": "Supta Kapotasana (Reclined Figure-4)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Gentle hip opener."}, {"name": "Supta Matsyendrasana (Supine Twist)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Releases lumbar spine."}, {"name": "Apanasana (Knees-to-Chest)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Warm lower-back massage."}, {"name": "Anulom Vilom + Shavasana", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Complete nervous system calm."}]]}], "finaleDays": [{"fbSub": "Day 29 Warm-Up Flow: 2 gentle rounds \u00d7 5 moves (40s / 20s = 10 mins).", "hiitSub": "Day 29 Celebration Cardio: 10 minutes upbeat zero-jump movement (30s / 30s \u00d7 2).", "yogaSub": "Day 29 Yoga: 10-minute calming hip & back release.", "fullbody": [{"name": "Gentle Bodyweight Half Squats", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Warm up knees and hips gently."}, {"name": "Shoulder Rolls & Arm Circles", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Open chest and shoulders."}, {"name": "Wall Push-Ups", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Smooth upper-body activation."}, {"name": "Alternating Standing Knee Raises", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Tall core posture."}, {"name": "Cat-Cow on Mat", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Gentle spinal warm-up."}], "muscle": {"dayLabel": "Day 29 Celebration", "focus": "Full-Body Light Strength Showcase", "note": "Celebrate 4 weeks of consistency! Barbell used ONLY for Light Squats; dumbbells for everything else.", "exercises": [{"name": "Light Barbell Squats (Celebration Sets)", "meta": "3 \u00d7 12 reps", "equip": "Light Barbell (Squat Only)", "tip": "Notice how confident and smooth your squat form feels!"}, {"name": "Light Dumbbell Romanian Deadlift", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Clean hinge, strong posture."}, {"name": "Light Dumbbell Bent-Over Rows", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Strong upper back."}, {"name": "Seated Light Dumbbell Overhead Press", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Smooth shoulder control."}, {"name": "Light Dumbbell Floor Press", "meta": "3 \u00d7 12 reps", "equip": "Light Dumbbells", "tip": "Finish with calm breathing."}]}, "hiit": [{"name": "Brisk Marching with Arm Swings", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Happy steady rhythm."}, {"name": "Low-Impact Step-Out Jacks", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Knee-friendly bounce."}, {"name": "Half Squat with Overhead Reach", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Smooth full-body flow."}, {"name": "Standing Cross-Body Knee-to-Elbow", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Waist & energy."}, {"name": "Victory Shadow Punches", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Big smile through the buzzer!"}], "yoga": [{"name": "Balasana (Child's Pose)", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Deep release."}, {"name": "Bhujangasana (Gentle Cobra)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Open chest."}, {"name": "Setu Bandhasana (Bridge Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Pelvic & back support."}, {"name": "Supta Kapotasana (Reclined Figure-4)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Hip release."}, {"name": "Supta Matsyendrasana (Supine Twist)", "meta": "2 mins (1 min/side)", "equip": "Yoga Mat", "tip": "Relax spine."}, {"name": "Shavasana + Deep Breathing", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Calm rest."}]}, {"fbSub": "Day 30 Completion Flow: Light 10-minute gentle movement (40s easy / 20s rest \u00d7 2).", "hiitSub": "Day 30 Light Victory Walk & Flow: 10 minutes gentle low-impact celebration.", "yogaSub": "Day 30 Restorative Mastery Yoga: Complete 10-minute peaceful celebration.", "fullbody": [{"name": "Light Dumbbell Chair Squats", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Easy smooth rhythm."}, {"name": "Light Dumbbell Bicep Curls", "meta": "40s / 20s \u00d7 2", "equip": "Light Dumbbells", "tip": "Light arm flush."}, {"name": "Standing Side Leg Lifts", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Gentle hip care."}, {"name": "Wall Push-Ups", "meta": "40s / 20s \u00d7 2", "equip": "Bodyweight", "tip": "Easy chest stretch & push."}, {"name": "Bird-Dog", "meta": "40s / 20s \u00d7 2", "equip": "Yoga Mat", "tip": "Balanced core finish."}], "muscle": {"dayLabel": "Day 30 Complete!", "focus": "Posture, Mobility & Celebration", "note": "Congratulations on completing all 30 days! Keep today joyful, light, and restorative.", "exercises": [{"name": "Wall Angels", "meta": "3 \u00d7 10 reps", "equip": "Bodyweight", "tip": "Proud, open posture."}, {"name": "Glute Bridges (Gentle)", "meta": "3 \u00d7 12 reps", "equip": "Yoga Mat", "tip": "Warm glute & back care."}, {"name": "Light Dumbbell Good Mornings (Bodyweight or 1kg)", "meta": "2 \u00d7 10 reps", "equip": "Light Dumbbells", "tip": "Smooth graceful hip hinge."}, {"name": "Knee Plank (30-Day Finish Hold)", "meta": "2 \u00d7 30s", "equip": "Yoga Mat", "tip": "Steady breath to celebrate Day 30!"}]}, "hiit": [{"name": "Easy Marching in Place", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Gentle celebration walk."}, {"name": "Side-Step Touch with Smiles", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Rhythmic and easy."}, {"name": "Heel Taps Front", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Light circulation boost."}, {"name": "Arm Circles & Overhead Reaches", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Loosen upper body."}, {"name": "Slow Cool-Down Walk", "meta": "30s / 30s \u00d7 2", "equip": "Bodyweight", "tip": "Bring heart rate down smoothly."}], "yoga": [{"name": "Sukhasana + Deep Belly Breathing", "meta": "1 min", "equip": "Yoga Mat", "tip": "Settle peacefully."}, {"name": "Marjaryasana-Bitilasana (Cat-Cow Pose)", "meta": "1 min", "equip": "Yoga Mat", "tip": "Gentle spinal flow."}, {"name": "Tadasana with Overhead Stretch", "meta": "1 min", "equip": "Yoga Mat", "tip": "Stand tall and proud."}, {"name": "Baddha Konasana (Butterfly Pose)", "meta": "2 mins", "equip": "Yoga Mat", "tip": "Open hips calmly."}, {"name": "Viparita Karani (Legs-Up-the-Wall Pose)", "meta": "2 mins", "equip": "Wall / Mat", "tip": "Deep leg restoration."}, {"name": "Anulom Vilom + Shavasana", "meta": "3 mins", "equip": "Yoga Mat", "tip": "Celebrate completing 30 days of wellness!"}]}]};
 
-    // --- State & Persistence ---
-    const todayStr = new Date().toISOString().slice(0, 10);
-    let saved = {};
+    // --- Persistence (stores checked state per Day 1..30) ---
+    let allProgress = {};
     try {
-      const raw = JSON.parse(localStorage.getItem(PAGE_KEY) || "{}");
-      if (raw.date === todayStr) saved = raw.checked || {};
+      allProgress = JSON.parse(localStorage.getItem(PAGE_KEY) || "{}");
     } catch (e) {
-      saved = {};
+      allProgress = {};
     }
 
-    function saveState() {
-      localStorage.setItem(PAGE_KEY, JSON.stringify({ date: todayStr, checked: saved }));
-      updateProgress();
+    let currentDay = parseInt(localStorage.getItem(LAST_DAY_KEY) || "1", 10);
+    if (isNaN(currentDay) || currentDay < 1 || currentDay > 30) currentDay = 1;
+
+    function saveAllProgress() {
+      localStorage.setItem(PAGE_KEY, JSON.stringify(allProgress));
+      localStorage.setItem(LAST_DAY_KEY, String(currentDay));
     }
 
-    // --- Render Exercise Card ---
-    function createExerciseCard(item, id) {
-      const done = !!saved[id];
-      const div = document.createElement("label");
+    function getWeekForDay(dayNum) {
+      if (dayNum <= 7) return 0;
+      if (dayNum <= 14) return 1;
+      if (dayNum <= 21) return 2;
+      return 3; // Days 22..30 in Week 4 (Peak + Days 29-30 Finale)
+    }
+
+    function getDayPlan(dayNum) {
+      const weekIdx = getWeekForDay(dayNum);
+      const week = DATA.weeks[weekIdx];
+      const dayInWeekIdx = (dayNum - 1) % 7; // 0..6
+
+      // Special Finale Days 29 & 30
+      if (dayNum === 29) {
+        return {
+          dayNum,
+          weekIdx,
+          week,
+          fullbody: DATA.finaleDays[0].fullbody,
+          muscle: DATA.finaleDays[0].muscle,
+          hiit: DATA.finaleDays[0].hiit,
+          yoga: DATA.finaleDays[0].yoga,
+          fbSub: DATA.finaleDays[0].fbSub,
+          hiitSub: DATA.finaleDays[0].hiitSub,
+          yogaSub: DATA.finaleDays[0].yogaSub
+        };
+      }
+      if (dayNum === 30) {
+        return {
+          dayNum,
+          weekIdx,
+          week,
+          fullbody: DATA.finaleDays[1].fullbody,
+          muscle: DATA.finaleDays[1].muscle,
+          hiit: DATA.finaleDays[1].hiit,
+          yoga: DATA.finaleDays[1].yoga,
+          fbSub: DATA.finaleDays[1].fbSub,
+          hiitSub: DATA.finaleDays[1].hiitSub,
+          yogaSub: DATA.finaleDays[1].yogaSub
+        };
+      }
+
+      // Rotate between A/B fullbody, A/B hiit, A/B yoga within each week so consecutive days feel fresh
+      const variant = dayInWeekIdx % 2;
+      return {
+        dayNum,
+        weekIdx,
+        week,
+        fullbody: week.fullbody[variant],
+        muscle: week.muscleDays[dayInWeekIdx],
+        hiit: week.hiit[variant],
+        yoga: week.yoga[variant],
+        fbSub: week.fbSub,
+        hiitSub: week.hiitSub,
+        yogaSub: week.yogaSub
+      };
+    }
+
+    function getDayItemIds(dayNum) {
+      const plan = getDayPlan(dayNum);
+      const ids = [];
+      plan.fullbody.forEach((_, i) => ids.push(`fb_${i}`));
+      plan.muscle.exercises.forEach((_, i) => ids.push(`m_${i}`));
+      plan.hiit.forEach((_, i) => ids.push(`h_${i}`));
+      plan.yoga.forEach((_, i) => ids.push(`y_${i}`));
+      return ids;
+    }
+
+    function isDayComplete(dayNum) {
+      const daySaved = allProgress[dayNum] || {};
+      const ids = getDayItemIds(dayNum);
+      return ids.length > 0 && ids.every(id => !!daySaved[id]);
+    }
+
+    function buildGoogleUrl(item, isYoga) {
+      const q = item.query || (isYoga ? `${item.name} yoga asana pose` : `${item.name} exercise proper form`);
+      return "https://www.google.com/search?q=" + encodeURIComponent(q);
+    }
+
+    // --- Render Exercise Card with Google Search Link ---
+    function createExerciseCard(item, id, isYoga) {
+      const daySaved = allProgress[currentDay] || {};
+      const done = !!daySaved[id];
+      const inputId = `cb_${currentDay}_${id}`;
+      const googleUrl = buildGoogleUrl(item, isYoga);
+
+      const div = document.createElement("div");
       div.className = "exercise-item" + (done ? " done" : "");
       div.innerHTML = `
-        <input type="checkbox" data-id="${id}" ${done ? "checked" : ""} />
+        <input type="checkbox" id="${inputId}" data-id="${id}" ${done ? "checked" : ""} />
         <div class="ex-content">
-          <div class="ex-name">${item.name}</div>
-          <span class="ex-meta">${item.meta}</span>
+          <label class="ex-name" for="${inputId}">${item.name}</label>
+          <div class="ex-meta-row">
+            <span class="ex-meta">${item.meta}</span>
+            ${item.equip ? `<span class="ex-equip">${item.equip}</span>` : ""}
+          </div>
           <div class="ex-tip">${item.tip}</div>
+          <a class="google-link" href="${googleUrl}" target="_blank" rel="noopener noreferrer">
+            🔍 Search on Google ↗
+          </a>
         </div>
       `;
+
       const cb = div.querySelector("input");
       cb.addEventListener("change", () => {
-        saved[id] = cb.checked;
+        if (!allProgress[currentDay]) allProgress[currentDay] = {};
+        allProgress[currentDay][id] = cb.checked;
         div.classList.toggle("done", cb.checked);
-        saveState();
+        saveAllProgress();
+        updateProgressUI();
+        renderDayGrid();
       });
       return div;
     }
 
-    // --- Populate Sections ---
-    function renderStaticList(containerId, items, prefix) {
+    function renderExerciseList(containerId, items, prefix, isYoga = false) {
       const el = document.getElementById(containerId);
       el.innerHTML = "";
       items.forEach((item, idx) => {
-        el.appendChild(createExerciseCard(item, `${prefix}_${idx}`));
+        el.appendChild(createExerciseCard(item, `${prefix}_${idx}`, isYoga));
       });
     }
 
-    // --- Day Selector (0=Sun .. 6=Sat mapped to Mon..Sun index) ---
-    const dayOrder = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-    const jsDay = new Date().getDay(); // 0 Sun, 1 Mon ... 6 Sat
-    let selectedDayIdx = jsDay === 0 ? 6 : jsDay - 1;
+    // --- Week & 30-Day Grid ---
+    let viewedWeekIdx = getWeekForDay(currentDay);
 
-    function renderDaySelector() {
-      const tabs = document.getElementById("dayTabs");
-      tabs.innerHTML = "";
-      dayOrder.forEach((d, i) => {
+    function renderWeekTabs() {
+      const container = document.getElementById("weekTabs");
+      container.innerHTML = "";
+      DATA.weeks.forEach((w, idx) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "day-btn" + (i === selectedDayIdx ? " active" : "");
-        btn.textContent = d + (i === (jsDay === 0 ? 6 : jsDay - 1) ? " • Today" : "");
+        btn.className = "week-btn" + (idx === viewedWeekIdx ? " active" : "");
+        btn.innerHTML = `<strong>${w.label}</strong><span>${w.range} • ${w.shortTheme}</span>`;
         btn.addEventListener("click", () => {
-          selectedDayIdx = i;
-          renderDaySelector();
-          renderMuscleDay();
-          updateProgress();
+          viewedWeekIdx = idx;
+          // Jump to first day of selected week if currentDay isn't in that week
+          if (getWeekForDay(currentDay) !== idx) {
+            currentDay = w.startDay;
+            saveAllProgress();
+          }
+          renderAll();
         });
-        tabs.appendChild(btn);
+        container.appendChild(btn);
       });
     }
 
-    function renderMuscleDay() {
-      const dayData = DATA.muscleDays[selectedDayIdx];
-      document.getElementById("todayBadge").textContent = `${dayData.day} • ${dayData.focus}`;
-      document.getElementById("dayBanner").innerHTML = `
-        <h3>${dayData.day} — ${dayData.focus}</h3>
-        <p>${dayData.note}</p>
-      `;
-      renderStaticList("muscleList", dayData.exercises, `muscle_${selectedDayIdx}`);
+    function renderDayGrid() {
+      const w = DATA.weeks[viewedWeekIdx];
+      document.getElementById("weekSummary").innerHTML = `<strong>${w.label} — ${w.theme}:</strong> ${w.description}`;
+      const grid = document.getElementById("dayGrid");
+      grid.innerHTML = "";
+      for (let d = w.startDay; d <= w.endDay; d++) {
+        const plan = getDayPlan(d);
+        const completed = isDayComplete(d);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-pill" + (d === currentDay ? " active" : "") + (completed ? " completed" : "");
+        btn.innerHTML = `
+          <span class="day-pill-num">Day ${d} ${completed ? "✓" : ""}</span>
+          <span class="day-pill-focus">${plan.muscle.focus}</span>
+        `;
+        btn.addEventListener("click", () => {
+          currentDay = d;
+          viewedWeekIdx = getWeekForDay(d);
+          saveAllProgress();
+          renderAll();
+        });
+        grid.appendChild(btn);
+      }
     }
 
-    function updateProgress() {
-      const allCheckboxes = document.querySelectorAll('.exercise-item input[type="checkbox"]');
-      const total = allCheckboxes.length;
+    function renderWorkoutSections() {
+      const plan = getDayPlan(currentDay);
+      const wNum = plan.weekIdx + 1;
+      document.getElementById("activeDayTag").textContent = `Week ${wNum} • Day ${currentDay} of 30`;
+      document.getElementById("dayProgressLabel").textContent = `Day ${currentDay} Progress`;
+
+      // Full Body
+      document.getElementById("fullbodySub").textContent = plan.fbSub;
+      document.getElementById("fullbodyBadge").textContent = `Week ${wNum} • Day ${currentDay} • 10 Mins`;
+      renderExerciseList("fullbodyList", plan.fullbody, "fb", false);
+
+      // Muscle Focus
+      document.getElementById("muscleSub").textContent = `${plan.week.label} Strength Split — ${plan.muscle.focus}`;
+      document.getElementById("muscleBadge").textContent = `Day ${currentDay} • ${plan.muscle.focus}`;
+      document.getElementById("dayBanner").innerHTML = `
+        <h3>Day ${currentDay} (${plan.muscle.dayLabel}) — ${plan.muscle.focus}</h3>
+        <p>${plan.muscle.note}</p>
+      `;
+      renderExerciseList("muscleList", plan.muscle.exercises, "m", false);
+
+      // HIIT
+      document.getElementById("hiitSub").textContent = plan.hiitSub;
+      document.getElementById("hiitBadge").textContent = `Week ${wNum} • Day ${currentDay}`;
+      renderExerciseList("hiitList", plan.hiit, "h", false);
+
+      // Yoga
+      document.getElementById("yogaSub").textContent = plan.yogaSub;
+      document.getElementById("yogaBadge").textContent = `Week ${wNum} • Day ${currentDay} • 10 Mins`;
+      renderExerciseList("yogaList", plan.yoga, "y", true);
+
+      // Prev / Next buttons
+      document.getElementById("prevDayBtn").disabled = currentDay <= 1;
+      document.getElementById("nextDayBtn").disabled = currentDay >= 30;
+    }
+
+    function updateProgressUI() {
+      const ids = getDayItemIds(currentDay);
+      const daySaved = allProgress[currentDay] || {};
       let checked = 0;
-      allCheckboxes.forEach(cb => { if (cb.checked) checked++; });
-      const pct = total ? Math.round((checked / total) * 100) : 0;
+      ids.forEach(id => { if (daySaved[id]) checked++; });
+      const pct = ids.length ? Math.round((checked / ids.length) * 100) : 0;
       document.getElementById("progressPct").textContent = pct + "%";
       document.getElementById("progressBar").style.width = pct + "%";
-      document.getElementById("progressCount").textContent = `${checked} / ${total} completed today`;
+      document.getElementById("progressCount").textContent = `${checked} / ${ids.length} completed`;
+
+      let completedDays = 0;
+      for (let d = 1; d <= 30; d++) {
+        if (isDayComplete(d)) completedDays++;
+      }
+      document.getElementById("challengePct").textContent = `${completedDays} / 30`;
+      document.getElementById("challengeBar").style.width = Math.round((completedDays / 30) * 100) + "%";
     }
 
-    document.getElementById("resetProgressBtn").addEventListener("click", () => {
-      saved = {};
-      saveState();
-      renderStaticList("fullbodyList", DATA.fullbody, "fb");
-      renderMuscleDay();
-      renderStaticList("hiitList", DATA.hiit, "hiit");
-      renderStaticList("yogaList", DATA.yoga, "yoga");
-      updateProgress();
+    function renderAll() {
+      renderWeekTabs();
+      renderDayGrid();
+      renderWorkoutSections();
+      updateProgressUI();
+    }
+
+    document.getElementById("prevDayBtn").addEventListener("click", () => {
+      if (currentDay > 1) {
+        currentDay--;
+        viewedWeekIdx = getWeekForDay(currentDay);
+        saveAllProgress();
+        renderAll();
+      }
+    });
+
+    document.getElementById("nextDayBtn").addEventListener("click", () => {
+      if (currentDay < 30) {
+        currentDay++;
+        viewedWeekIdx = getWeekForDay(currentDay);
+        saveAllProgress();
+        renderAll();
+      }
+    });
+
+    document.getElementById("resetDayBtn").addEventListener("click", () => {
+      allProgress[currentDay] = {};
+      saveAllProgress();
+      renderAll();
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      if (confirm("Reset all 30 days of progress on this page?")) {
+        allProgress = {};
+        saveAllProgress();
+        renderAll();
+      }
     });
 
     // --- Interactive Audio-Enabled Timer ---
@@ -919,12 +1280,7 @@
     // --- Init ---
     renderPresets();
     updateTimerUI();
-    renderStaticList("fullbodyList", DATA.fullbody, "fb");
-    renderDaySelector();
-    renderMuscleDay();
-    renderStaticList("hiitList", DATA.hiit, "hiit");
-    renderStaticList("yogaList", DATA.yoga, "yoga");
-    updateProgress();
+    renderAll();
   </script>
 </body>
 </html>
