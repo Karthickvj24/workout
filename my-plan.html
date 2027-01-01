@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Home Workout — Dumbbells, Rod, Plates, HIIT & Yoga</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #162032;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --accent-2: #38bdf8;
+      --border: #334155;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 4rem;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: var(--accent);
+      color: #052e16;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 0.45rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .nav-link.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem;
+    }
+
+    /* Hero */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 0.6rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    /* Progress Card */
+    .progress-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+
+    .progress-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .progress-pct {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .progress-bar-bg {
+      height: 10px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .btn-text {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.82rem;
+      text-decoration: underline;
+    }
+
+    /* Timer Section */
+    .timer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.75rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .section-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .timer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .timer-display-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .timer-phase {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 0.4rem;
+    }
+
+    .timer-digits {
+      font-size: 3rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+      margin: 0.2rem 0;
+    }
+
+    .timer-round {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.6rem 1.15rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .preset-btn {
+      text-align: left;
+      padding: 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .preset-btn strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .preset-btn span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Module Tabs */
+    .quick-nav {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .quick-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+    }
+
+    .quick-nav a:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Workout Section Cards */
+    .workout-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+      scroll-margin-top: 80px;
+    }
+
+    .tag-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Day Selector */
+    .day-tabs {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .day-btn {
+      padding: 0.45rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .day-btn.active {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+
+    .day-banner {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .day-banner h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .day-banner p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Exercise List */
+    .exercise-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .exercise-item {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .exercise-item.done {
+      border-color: var(--success);
+      opacity: 0.72;
+    }
+
+    .exercise-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .ex-content {
+      flex: 1;
+    }
+
+    .ex-name {
+      font-weight: 700;
+      font-size: 0.96rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .exercise-item.done .ex-name {
+      text-decoration: line-through;
+    }
+
+    .ex-meta {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 0.15rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.35rem;
+    }
+
+    .ex-tip {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Info Box */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    .tip-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1rem;
+    }
+
+    .tip-card h4 {
+      font-size: 0.92rem;
+      margin-bottom: 0.3rem;
+      color: var(--accent);
+    }
+
+    .tip-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.83rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span>🏠 HomeFit Hub</span>
+        <span class="brand-badge">Strength & HIIT</span>
+      </div>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">← Home</a>
+        <a href="my-plan.html" class="nav-link active">My Strength &amp; HIIT Plan</a>
+        <a href="mother-plan.html" class="nav-link">Mother's Light Plan (Age 30)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <h1>My Daily Home Workout Plan</h1>
+        <p>Built for home training with dumbbells, barbell rod, and weight plates. Combines a daily 10-minute full-body circuit, daily one-muscle strength split, HIIT conditioning, and 10 minutes of daily yoga asanas.</p>
+        <div class="pill-row">
+          <span class="pill">🏋️ Dumbbells, Rod & Plates</span><span class="pill">🔥 10-Min Daily Full Body</span><span class="pill">💪 1 Muscle / Day Split</span><span class="pill">⚡ HIIT Conditioning</span><span class="pill">🧘 10-Min Daily Yoga</span>
+        </div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-title">Today's Progress</span>
+          <span class="progress-pct" id="progressPct">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill" id="progressBar"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressCount">0 / 0 exercises done</span>
+          <button class="btn-text" id="resetProgressBtn" type="button">Reset Today</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Section Jump -->
+    <div class="quick-nav">
+      <a href="#timer-section">⏱️ Workout Timer</a>
+      <a href="#fullbody-section">🔥 10-Min Full Body</a>
+      <a href="#muscle-section">💪 Daily 1-Muscle Focus</a>
+      <a href="#hiit-section">⚡ HIIT Session</a>
+      <a href="#yoga-section">🧘 10-Min Daily Yoga</a>
+      <a href="#guide-section">📋 Equipment &amp; Safety</a>
+    </div>
+
+    <!-- Built-In Timer -->
+    <section class="timer-card" id="timer-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Built-in Workout &amp; HIIT Timer</h2>
+          <p class="section-sub">Audio beep cues between intervals — tap a preset and press Start.</p>
+        </div>
+        <button class="btn" id="soundToggleBtn" type="button">🔊 Sound: ON</button>
+      </div>
+      <div class="timer-grid">
+        <div class="timer-display-box">
+          <div class="timer-phase" id="timerPhase">READY</div>
+          <div class="timer-digits" id="timerDisplay">10:00</div>
+          <div class="timer-round" id="timerRound">Select a preset or press Start</div>
+          <div class="timer-controls">
+            <button class="btn btn-primary" id="startBtn" type="button">Start</button>
+            <button class="btn" id="pauseBtn" type="button">Pause</button>
+            <button class="btn" id="resetTimerBtn" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+      </div>
+    </section>
+
+    <!-- 1. Daily 10-Min Full Body -->
+    <section class="workout-section" id="fullbody-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">1. Daily 10-Minute Full Body Training</h2>
+          <p class="section-sub">Complete 2 rounds of all 5 exercises (45s work / 15s transition = 10 minutes total).</p>
+        </div>
+        <span class="tag-badge">Daily • 10 Mins</span>
+      </div>
+      <div class="exercise-list" id="fullbodyList"></div>
+    </section>
+
+    <!-- 2. Daily One-Muscle Exercise -->
+    <section class="workout-section" id="muscle-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">2. Daily One-Muscle Strength Focus</h2>
+          <p class="section-sub">Targeted daily muscle split using your barbell rod, weight plates, and dumbbells. Auto-selects today's workout.</p>
+        </div>
+        <span class="tag-badge" id="todayBadge">Auto-Detected Day</span>
+      </div>
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="day-banner" id="dayBanner"></div>
+      <div class="exercise-list" id="muscleList"></div>
+    </section>
+
+    <!-- 3. HIIT Training -->
+    <section class="workout-section" id="hiit-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">3. HIIT Conditioning Session</h2>
+          <p class="section-sub">Perform 3–5 days a week (or as a high-energy finisher). 40s hard effort / 20s rest × 3 rounds (15 mins).</p>
+        </div>
+        <span class="tag-badge">15 Mins • High Intensity</span>
+      </div>
+      <div class="exercise-list" id="hiitList"></div>
+    </section>
+
+    <!-- 4. Daily 10-Min Yoga Asanas -->
+    <section class="workout-section" id="yoga-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">4. Daily 10-Minute Yoga Asanas</h2>
+          <p class="section-sub">Daily 10-minute yoga flow for joint mobility, recovery, posture, and breath control.</p>
+        </div>
+        <span class="tag-badge">Daily • 10 Mins</span>
+      </div>
+      <div class="exercise-list" id="yogaList"></div>
+    </section>
+
+    <!-- 5. Equipment & Safety Tips -->
+    <section class="workout-section" id="guide-section">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Equipment, Pacing &amp; Safety Guide</h2>
+          <p class="section-sub">Practical guidelines for safe and consistent home training.</p>
+        </div>
+      </div>
+      <div class="tips-grid">
+        <div class="tip-card"><h4>Equipment Setup (Rod, Plates & Dumbbells)</h4><p>Always lock plate collars tightly before pressing or rowing. Keep a yoga mat beneath floor presses and deadlifts to protect floors and joints.</p></div><div class="tip-card"><h4>Smart Daily Flow (35–45 Mins Total)</h4><p>Start with the 10-Min Full Body warm-up circuit → move into Today's 1-Muscle Strength session → add HIIT (3–5x/week) → cool down with 10-Min Daily Yoga.</p></div><div class="tip-card"><h4>Progressive Overload</h4><p>When you can complete all sets cleanly with 2 reps left in the tank, add 1–2.5 kg plates to your rod/dumbbells or slow down the lowering phase to 3 seconds.</p></div><div class="tip-card"><h4>Hydration & Form First</h4><p>Keep a neutral spine during bent-over rows and deadlifts. Never sacrifice clean form for heavier plates.</p></div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Home Workout Hub • Hosted on GitHub Pages • Switch to <a href="mother-plan.html">Mother's Light Plan (Age 30)</a></p>
+    </footer>
+  </main>
+
+  <script>
+    const PAGE_KEY = "workout_progress_my";
+    const DATA = {"presets": [{"name": "10-Min Full Body", "desc": "45s work / 15s rest \u2022 10 rounds", "work": 45, "rest": 15, "rounds": 10}, {"name": "HIIT Blast (15 Min)", "desc": "40s work / 20s rest \u2022 15 rounds", "work": 40, "rest": 20, "rounds": 15}, {"name": "10-Min Daily Yoga", "desc": "1 min per pose \u2022 10 rounds", "work": 60, "rest": 0, "rounds": 10}, {"name": "Strength Set Rest", "desc": "60s rest countdown", "work": 60, "rest": 0, "rounds": 1}], "fullbody": [{"name": "Dumbbell Thrusters (Squat to Press)", "meta": "45s work / 15s rest \u00d7 2", "tip": "Hold dumbbells at shoulders, squat deep, drive up and press overhead in one smooth motion."}, {"name": "Barbell Rod Bent-Over Rows", "meta": "45s work / 15s rest \u00d7 2", "tip": "Hinge at hips with a flat back; pull the rod toward your lower ribs and squeeze shoulder blades."}, {"name": "Push-Ups (Standard or Plate-Loaded)", "meta": "45s work / 15s rest \u00d7 2", "tip": "Keep core tight and elbows at 45\u00b0. Drop to knees only if form breaks."}, {"name": "Dumbbell Alternating Reverse Lunges", "meta": "45s work / 15s rest \u00d7 2", "tip": "Hold dumbbells at sides, step back softly, keep front knee aligned over mid-foot."}, {"name": "Plank Shoulder Taps / Hollow Hold", "meta": "45s work / 15s rest \u00d7 2", "tip": "Brace abs hard and minimize hip sway as you tap opposite shoulders."}], "muscleDays": [{"day": "Monday", "focus": "Chest", "note": "Equipment: Barbell rod, weight plates & dumbbells. Rest 60s between sets.", "exercises": [{"name": "Barbell Rod Floor Press", "meta": "4 sets \u00d7 10\u201312 reps", "tip": "Lie on a mat, grip rod slightly wider than shoulders, lower elbows gently to floor, press up explosively."}, {"name": "Dumbbell Squeeze Press", "meta": "3 sets \u00d7 12 reps", "tip": "Press two dumbbells firmly together over your chest throughout the entire press for inner-chest tension."}, {"name": "Decline / Standard Push-Ups", "meta": "3 sets \u00d7 12\u201315 reps", "tip": "Elevate feet on a sturdy chair or bed edge for upper-chest emphasis."}, {"name": "Weight Plate Pullover", "meta": "3 sets \u00d7 12 reps", "tip": "Lie on floor or bench, hold one weight plate with both hands, lower behind head with slight elbow bend."}]}, {"day": "Tuesday", "focus": "Back", "note": "Equipment: Barbell rod, plates & dumbbells. Focus on pulling with elbows, not hands.", "exercises": [{"name": "Barbell Rod Bent-Over Row", "meta": "4 sets \u00d7 10\u201312 reps", "tip": "Keep torso around 45\u00b0, neutral spine, pause 1 second at top of each row."}, {"name": "Barbell Rod Romanian Deadlift", "meta": "4 sets \u00d7 10 reps", "tip": "Slide rod close to thighs/shins with soft knees; feel the stretch in hamstrings and lower back."}, {"name": "Single-Arm Dumbbell Row", "meta": "3 sets \u00d7 12 / side", "tip": "Support one hand on a chair/knee; pull dumbbell toward your hip pocket."}, {"name": "Heavy Dumbbell / Plate Shrugs", "meta": "3 sets \u00d7 15 reps", "tip": "Lift shoulders straight toward ears, hold 2 seconds at top, lower slowly."}]}, {"day": "Wednesday", "focus": "Shoulders", "note": "Equipment: Barbell rod, dumbbells & plates. Keep core braced; avoid leaning back.", "exercises": [{"name": "Standing Barbell Rod Overhead Press", "meta": "4 sets \u00d7 8\u201310 reps", "tip": "Squeeze glutes and abs; press rod straight overhead until biceps align by ears."}, {"name": "Dumbbell Lateral Raises", "meta": "4 sets \u00d7 12\u201315 reps", "tip": "Use moderate dumbbells; lead with elbows up to shoulder height\u2014no swinging."}, {"name": "Weight Plate Front Raises", "meta": "3 sets \u00d7 12 reps", "tip": "Hold a plate at 9 & 3 o'clock; raise smoothly to eye level and control the descent."}, {"name": "Bent-Over Dumbbell Rear Delt Flyes", "meta": "3 sets \u00d7 15 reps", "tip": "Hinge forward nearly parallel to floor; sweep dumbbells out wide to target rear shoulders."}]}, {"day": "Thursday", "focus": "Legs", "note": "Equipment: Barbell rod, plates & dumbbells. Prioritize full range of motion.", "exercises": [{"name": "Barbell Rod Front / Back Squats", "meta": "4 sets \u00d7 10\u201312 reps", "tip": "Keep chest upright, knees tracking over toes, drive up through mid-foot and heels."}, {"name": "Dumbbell Bulgarian Split Squats", "meta": "3 sets \u00d7 10 / leg", "tip": "Rear foot elevated on couch/chair; lower straight down for deep quad & glute work."}, {"name": "Dumbbell Sumo Goblet Squat", "meta": "3 sets \u00d7 12\u201315 reps", "tip": "Wide stance, toes out 30\u00b0; hold heavy dumbbell or plate at chest."}, {"name": "Weighted Standing Calf Raises", "meta": "4 sets \u00d7 15\u201320 reps", "tip": "Hold dumbbells or plate; pause 2 seconds at the top peak contraction."}]}, {"day": "Friday", "focus": "Arms (Biceps & Triceps)", "note": "Equipment: Barbell rod, dumbbells & plates. Keep elbows pinned close to torso.", "exercises": [{"name": "Barbell Rod Bicep Curls", "meta": "4 sets \u00d7 10\u201312 reps", "tip": "Strict form\u2014no lower-back swing. Lower the rod slowly for 3 seconds."}, {"name": "Dumbbell Hammer Curls", "meta": "3 sets \u00d7 12 reps", "tip": "Neutral grip (palms facing each other) to build forearms and outer biceps."}, {"name": "Overhead Dumbbell / Plate Tricep Extension", "meta": "4 sets \u00d7 12 reps", "tip": "Keep elbows pointed forward/upward; stretch fully behind head and extend cleanly."}, {"name": "Close-Grip Barbell Floor Press", "meta": "3 sets \u00d7 12 reps", "tip": "Hands shoulder-width on the rod, tuck elbows close to ribs to hammer triceps."}]}, {"day": "Saturday", "focus": "Core & Forearms", "note": "Equipment: Weight plate, dumbbells & rod. Focus on slow, controlled tension.", "exercises": [{"name": "Weighted Plate Russian Twists", "meta": "3 sets \u00d7 20 twists", "tip": "Lean back 45\u00b0 with tall spine; rotate shoulders fully side to side."}, {"name": "Lying Leg Raises", "meta": "3 sets \u00d7 12\u201315 reps", "tip": "Press lower back flat into the mat; lower legs slowly without letting heels bang down."}, {"name": "Dumbbell Suitcase Side Bends / Carries", "meta": "3 sets \u00d7 12 / side", "tip": "Hold one heavy dumbbell at your side; resist leaning or perform controlled side bends."}, {"name": "Barbell Rod Wrist Curls + Forearm Plank", "meta": "3 sets \u00d7 15 + 60s plank", "tip": "Rest forearms on knees for wrist curls, then finish with a solid 60-second plank."}]}, {"day": "Sunday", "focus": "Active Recovery & Mobility", "note": "Light weight plate & bodyweight only\u2014flush soreness and recharge for Monday.", "exercises": [{"name": "Light Plate Halos", "meta": "3 sets \u00d7 10 / direction", "tip": "Circle a light plate slowly around your head to open shoulders and upper back."}, {"name": "World's Greatest Stretch Flow", "meta": "2 sets \u00d7 6 / side", "tip": "Deep lunge + thoracic rotation + hamstring straighten to unlock hips and spine."}, {"name": "Deep Squat Hold (Malasana)", "meta": "3 sets \u00d7 45s", "tip": "Push knees gently outward with elbows; keep heels grounded as best you can."}, {"name": "Brisk Walk or Light Shadowboxing", "meta": "10\u201315 mins", "tip": "Keep heart rate light and conversational to boost circulation and recovery."}]}], "hiit": [{"name": "Dumbbell Swings", "meta": "40s work / 20s rest \u00d7 3 rounds", "tip": "Explosive hip hinge (not a squat); drive hips forward to float dumbbell to chest height."}, {"name": "Burpees (or Half-Burpees)", "meta": "40s work / 20s rest \u00d7 3 rounds", "tip": "Land softly on balls of feet; step back instead of jumping if fatigued."}, {"name": "Plate Overhead High Knees / March", "meta": "40s work / 20s rest \u00d7 3 rounds", "tip": "Hold a light weight plate straight overhead; drive knees rapidly to waist height."}, {"name": "Mountain Climbers", "meta": "40s work / 20s rest \u00d7 3 rounds", "tip": "Hands stacked under shoulders; pump knees fast while keeping hips level."}, {"name": "Squat Jumps (or Fast Goblet Squats)", "meta": "40s work / 20s rest \u00d7 3 rounds", "tip": "Absorb every landing smoothly into the next rep to protect knees."}], "yoga": [{"name": "Surya Namaskar (Sun Salutation Flow)", "meta": "2 mins (4\u20136 slow rounds)", "tip": "Sync every movement with inhale/exhale to warm up the spine, hamstrings, and shoulders."}, {"name": "Adho Mukha Svanasana (Downward Dog)", "meta": "1 min", "tip": "Press palms firmly, lift hips high, pedal heels gently to stretch calves and hamstrings."}, {"name": "Bhujangasana (Cobra Pose)", "meta": "1 min", "tip": "Keep elbows softly bent and shoulders down away from ears to open chest and lower back."}, {"name": "Virabhadrasana II (Warrior II)", "meta": "1 min (30s each side)", "tip": "Front knee stacked over ankle, gaze steadily over front fingertips, strong legs."}, {"name": "Trikonasana (Triangle Pose)", "meta": "1 min (30s each side)", "tip": "Lengthen both sides of the waist; open chest toward the ceiling rather than collapsing down."}, {"name": "Setu Bandhasana (Bridge Pose)", "meta": "1 min", "tip": "Drive heels down, lift hips, and squeeze glutes to counter tight hip flexors."}, {"name": "Paschimottanasana (Seated Forward Fold)", "meta": "1 min", "tip": "Hinge from hips with a long spine; bend knees slightly if hamstrings feel tight."}, {"name": "Ardha Matsyendrasana (Seated Spinal Twist)", "meta": "1 min (30s each side)", "tip": "Sit tall on every inhale, deepen the gentle twist on every exhale."}, {"name": "Balasana + Box Breathing (Child's Pose)", "meta": "1 min", "tip": "Inhale 4s, hold 4s, exhale 4s, hold 4s to bring heart rate down and trigger recovery."}]};
+
+    // --- State & Persistence ---
+    const todayStr = new Date().toISOString().slice(0, 10);
+    let saved = {};
+    try {
+      const raw = JSON.parse(localStorage.getItem(PAGE_KEY) || "{}");
+      if (raw.date === todayStr) saved = raw.checked || {};
+    } catch (e) {
+      saved = {};
+    }
+
+    function saveState() {
+      localStorage.setItem(PAGE_KEY, JSON.stringify({ date: todayStr, checked: saved }));
+      updateProgress();
+    }
+
+    // --- Render Exercise Card ---
+    function createExerciseCard(item, id) {
+      const done = !!saved[id];
+      const div = document.createElement("label");
+      div.className = "exercise-item" + (done ? " done" : "");
+      div.innerHTML = `
+        <input type="checkbox" data-id="${id}" ${done ? "checked" : ""} />
+        <div class="ex-content">
+          <div class="ex-name">${item.name}</div>
+          <span class="ex-meta">${item.meta}</span>
+          <div class="ex-tip">${item.tip}</div>
+        </div>
+      `;
+      const cb = div.querySelector("input");
+      cb.addEventListener("change", () => {
+        saved[id] = cb.checked;
+        div.classList.toggle("done", cb.checked);
+        saveState();
+      });
+      return div;
+    }
+
+    // --- Populate Sections ---
+    function renderStaticList(containerId, items, prefix) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      items.forEach((item, idx) => {
+        el.appendChild(createExerciseCard(item, `${prefix}_${idx}`));
+      });
+    }
+
+    // --- Day Selector (0=Sun .. 6=Sat mapped to Mon..Sun index) ---
+    const dayOrder = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    const jsDay = new Date().getDay(); // 0 Sun, 1 Mon ... 6 Sat
+    let selectedDayIdx = jsDay === 0 ? 6 : jsDay - 1;
+
+    function renderDaySelector() {
+      const tabs = document.getElementById("dayTabs");
+      tabs.innerHTML = "";
+      dayOrder.forEach((d, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "day-btn" + (i === selectedDayIdx ? " active" : "");
+        btn.textContent = d + (i === (jsDay === 0 ? 6 : jsDay - 1) ? " • Today" : "");
+        btn.addEventListener("click", () => {
+          selectedDayIdx = i;
+          renderDaySelector();
+          renderMuscleDay();
+          updateProgress();
+        });
+        tabs.appendChild(btn);
+      });
+    }
+
+    function renderMuscleDay() {
+      const dayData = DATA.muscleDays[selectedDayIdx];
+      document.getElementById("todayBadge").textContent = `${dayData.day} • ${dayData.focus}`;
+      document.getElementById("dayBanner").innerHTML = `
+        <h3>${dayData.day} — ${dayData.focus}</h3>
+        <p>${dayData.note}</p>
+      `;
+      renderStaticList("muscleList", dayData.exercises, `muscle_${selectedDayIdx}`);
+    }
+
+    function updateProgress() {
+      const allCheckboxes = document.querySelectorAll('.exercise-item input[type="checkbox"]');
+      const total = allCheckboxes.length;
+      let checked = 0;
+      allCheckboxes.forEach(cb => { if (cb.checked) checked++; });
+      const pct = total ? Math.round((checked / total) * 100) : 0;
+      document.getElementById("progressPct").textContent = pct + "%";
+      document.getElementById("progressBar").style.width = pct + "%";
+      document.getElementById("progressCount").textContent = `${checked} / ${total} completed today`;
+    }
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      saved = {};
+      saveState();
+      renderStaticList("fullbodyList", DATA.fullbody, "fb");
+      renderMuscleDay();
+      renderStaticList("hiitList", DATA.hiit, "hiit");
+      renderStaticList("yogaList", DATA.yoga, "yoga");
+      updateProgress();
+    });
+
+    // --- Interactive Audio-Enabled Timer ---
+    let soundOn = true;
+    let audioCtx = null;
+
+    function beep(freq = 660, duration = 0.14) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    document.getElementById("soundToggleBtn").addEventListener("click", (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    });
+
+    let activePreset = DATA.presets[0];
+    let timerInterval = null;
+    let currentRound = 1;
+    let isWorkPhase = true;
+    let remainingSec = activePreset.work;
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60).toString().padStart(2, "0");
+      const s = (sec % 60).toString().padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function updateTimerUI() {
+      document.getElementById("timerDisplay").textContent = formatTime(remainingSec);
+      const phaseEl = document.getElementById("timerPhase");
+      if (activePreset.rest === 0) {
+        phaseEl.textContent = timerInterval ? "ACTIVE" : "READY";
+        document.getElementById("timerRound").textContent = activePreset.rounds > 1
+          ? `${activePreset.name} • Step ${currentRound} of ${activePreset.rounds}`
+          : `${activePreset.name}`;
+      } else {
+        phaseEl.textContent = isWorkPhase ? "WORK" : "REST";
+        document.getElementById("timerRound").textContent = `${activePreset.name} • Round ${currentRound} of ${activePreset.rounds}`;
+      }
+    }
+
+    function loadPreset(preset, btnEl) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      activePreset = preset;
+      currentRound = 1;
+      isWorkPhase = true;
+      remainingSec = preset.work;
+      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      updateTimerUI();
+    }
+
+    function renderPresets() {
+      const grid = document.getElementById("presetGrid");
+      grid.innerHTML = "";
+      DATA.presets.forEach((p, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-btn" + (i === 0 ? " active" : "");
+        btn.innerHTML = `<strong>${p.name}</strong><span>${p.desc}</span>`;
+        btn.addEventListener("click", () => loadPreset(p, btn));
+        grid.appendChild(btn);
+      });
+    }
+
+    document.getElementById("startBtn").addEventListener("click", () => {
+      if (timerInterval) return;
+      beep(780, 0.12);
+      timerInterval = setInterval(() => {
+        remainingSec--;
+        if (remainingSec <= 3 && remainingSec > 0) beep(520, 0.08);
+        if (remainingSec <= 0) {
+          if (activePreset.rest > 0 && isWorkPhase) {
+            isWorkPhase = false;
+            remainingSec = activePreset.rest;
+            beep(440, 0.25);
+          } else if (currentRound < activePreset.rounds) {
+            currentRound++;
+            isWorkPhase = true;
+            remainingSec = activePreset.work;
+            beep(880, 0.2);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            remainingSec = 0;
+            beep(980, 0.4);
+            document.getElementById("timerPhase").textContent = "COMPLETED!";
+            document.getElementById("timerDisplay").textContent = "00:00";
+            return;
+          }
+        }
+        updateTimerUI();
+      }, 1000);
+      updateTimerUI();
+    });
+
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      document.getElementById("timerPhase").textContent = "PAUSED";
+    });
+
+    document.getElementById("resetTimerBtn").addEventListener("click", () => {
+      loadPreset(activePreset, document.querySelector(".preset-btn.active"));
+    });
+
+    // --- Init ---
+    renderPresets();
+    updateTimerUI();
+    renderStaticList("fullbodyList", DATA.fullbody, "fb");
+    renderDaySelector();
+    renderMuscleDay();
+    renderStaticList("hiitList", DATA.hiit, "hiit");
+    renderStaticList("yogaList", DATA.yoga, "yoga");
+    updateProgress();
+  </script>
+</body>
+</html>
